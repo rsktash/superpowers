@@ -56,9 +56,7 @@ PROMPT
    The template encodes the ownership rule: **the executor claims, commits (bead id in
    message), comments evidence, and closes the bead itself** — the orchestrator never
    commits on its behalf. Fill the context line with the landed sibling commits the
-   task consumes, and QUOTE any cross-task contract a prior executor stated into the consumer task's prompt. Fill the template's Exploration Map block with the
-   verbatim output of `${CLAUDE_PLUGIN_ROOT}/scripts/map-check <epic-id> <task-id> --repo <repo-root>`
-   run at claim — one line when the epic has no map file (exit 2).
+   task consumes, and QUOTE any cross-task contract a prior executor stated into the consumer task's prompt.
    Fill slots carry facts, not judgment: the bead's own content, landed shas, quoted
    contracts, the task's named test modules. Any constraint you ADD beyond the bead
    (an environment fact, a "do not run X") must cite a tool run from THIS session —

@@ -32,18 +32,6 @@ Task tool (subagent_type: superpowers-beads:task-reviewer; general-purpose only 
     this prompt does not name? `bd prime` prints the full reference — never
     discover syntax via `--help`, the binary, or the database.
 
-    ## Exploration Map
-
-    [VERBATIM output of `${CLAUDE_PLUGIN_ROOT}/scripts/map-check <epic-id> <task-id>
-     --repo <repo-root>` run at claim — the task's fresh / STALE / CHECK / GONE /
-     NEW / seam / unindexed lines, its span list for the executor's discovery batch.
-     The section is left empty, with one line saying so, when the epic has no map file
-     (exit 2).]
-    An `unindexed <id> <n> files (callers and tests by text search; no definition
-    rows)` header line marks a language with no definition rows: for a symbol in
-    such a language the seam check is the same `callers` query read as a text
-    answer, and the review names that grade.
-
     ## What Implementer Claims They Built
 
     [From implementer's report]
@@ -54,12 +42,11 @@ Task tool (subagent_type: superpowers-beads:task-reviewer; general-purpose only 
 
     **DO:**
     - Make the one-turn read — ONE turn, no survey: open REVIEW_PACKAGE (commit
-      list + stat + full diff with 15 lines of context), read the Exploration
-      Map slot's map-check lines above, and run
-      `${CLAUDE_PLUGIN_ROOT}/scripts/structural-index callers <symbol>
-      --repo <repo-root>` for every symbol the diff touched. The seam check
-      is one query per symbol, not a survey read of REVIEW_WORKTREE —
-      consult it only for context beyond what the diff hunks show.
+      list + stat + full diff with 15 lines of context) and run one
+      `grep -rnw -e <symbol> -e <symbol> … <source and test dirs>` naming
+      every symbol the diff touched. The seam check is that one batch, not
+      a survey read of REVIEW_WORKTREE — consult it only for context beyond
+      what the diff hunks show.
     - Compare actual implementation to requirements line by line
     - Check for missing pieces they claimed to implement
     - Look for extra features they didn't mention
