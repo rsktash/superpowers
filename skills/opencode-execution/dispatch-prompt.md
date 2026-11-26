@@ -21,24 +21,11 @@ Protocol:
    the code you touch. A rule or binding ruling OUTRANKS the body it contradicts.
    [Context: landed sibling commits this task consumes — cite shas and one line each.
    QUOTE any cross-task contract a prior executor stated that this task must satisfy.]
-
-## Exploration Map
-
-[VERBATIM output of `${CLAUDE_PLUGIN_ROOT}/scripts/map-check <epic-id> <task-id>
---repo <repo-root>` run at claim — the task's fresh / STALE / CHECK / GONE / NEW /
-seam / unindexed lines, its span list for the executor's discovery batch. The
-section is left empty, with one line saying so, when the epic has no map file
-(exit 2).]
-An `unindexed <id> <n> files (callers and tests by text search; no definition
-rows)` header line means the discovery batch for that language is the Files list
-read whole plus the task's named text queries — `symbol not found` for a name in
-that language is neither a missing symbol nor a stop condition.
-
-2. Issue the discovery batch: every read and index query the task's "Before you
-   start" block lists, all in ONE turn, using the
-   prompt's Exploration Map block for spans. Think once over the results. Take
-   a sequential turn only where a result decides the next read; no survey read
-   of the tree.
+2. Issue the discovery batch: every read and search the task's "Before you
+   start" block lists, all in ONE turn; in it re-resolve by grep every path and
+   symbol the body cites, and file one that moved or is missing as a finding
+   before the first edit. Think once over the results. Take a sequential turn
+   only where a result decides the next read; no survey read of the tree.
 3. Claim it: `bd update [task-id] --status=in_progress --assignee "[user] / [model]"`.
 4. Execute the task exactly as written: follow its Steps in order (TDD — failing test
    first, run it, implement, run again), satisfy EVERY Acceptance Gate item, obey the
@@ -76,10 +63,4 @@ Protocol:
    stop for it again. [Name the specific satisfied drift detector if the finding
    supersedes one.]
 5-7. [Same test-scope / close / STOP items as the EXECUTE form.]
-
-## Exploration Map
-
-[Re-filled at resume: VERBATIM output of `${CLAUDE_PLUGIN_ROOT}/scripts/map-check
-<epic-id> <task-id> --repo <repo-root>` re-run at this dispatch — one line when
-the epic has no map file (exit 2).]
 ```

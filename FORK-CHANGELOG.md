@@ -7,6 +7,35 @@ version marks the fork's upstream sync point).
 Every entry states the net `skills/` word delta. Additions displace: a release
 that grows the corpus names what it failed to remove.
 
+## [1.4.85] - 2026-11-26
+
+Net `skills/` word delta: **−290** by `wc -w` (52187 → 51897): loaded skill text −156 (writing-plans 2936 → 2862,
+budget 2960; subagent-driven-development 2988 → 2937, budget 3813; opencode-execution 947 → 916, budget 1401), dispatch
+templates −345 (implementer-prompt 720 → 608, reviewer-prompt 1159 → 1050, opencode dispatch-prompt 752 → 628), the
+unloaded writing-plans `SKILL.notes.txt` gloss +211.
+
+**The structural index and the map freshness check leave the workflow.** `scripts/structural-index`,
+`scripts/map-check`, their five shell tests, `tests/fixtures/structural-index` and the implementer scenario
+`test-unindexed-symbol-not-found.md` are deleted. A wave reviewer, following the task-reviewer charter's one query per
+touched symbol, ran about ten index queries in parallel on a large TypeScript repository; each loaded the whole
+repository through the compiler (2 to 4 GB, minutes), and beside a full test suite the machine's load average passed
+400. The freshness check had also failed outright in that project, looking for the map in the product repository
+while it lived in the outer one. The owner, 2026-11-26: «remove it from workflow».
+
+- writing-plans: the exploration map stays a plan-time document, rows `| Task | Symbol | File | Note |` plus seam
+  rows, with no language roster, Hash or Source column and no computed freshness. The template's "Run:" line names
+  plain searches (`grep -rnw '<name>' <dirs>`, each with what it should find). In place of the staleness check, the
+  executor re-resolves every path and symbol its body cites by grep in the discovery batch and logs a moved or missing
+  one as a finding before the first edit.
+- task-reviewer charter and reviewer prompt: "who calls this" is one `grep -rnw` batch over the source and test
+  directories in one turn, never one command per symbol.
+- implementer charter, implementer prompt, opencode dispatch prompt: the Exploration Map slot, the index queries and
+  the "no definition backend" handling are gone; the discovery batch is reads plus greps.
+- subagent-driven-development and opencode-execution: the claim-time map-check step is removed.
+- docs/dispatch-env.md and docs/CONTEXT.md: the index, roster runbook and map-check entries and the toolchain variables
+  are removed; the glossary keeps exploration map, map entry and discovery batch, reworded.
+- No pressure scenario was run: scenarios start a model and need the owner's separate OK.
+
 ## [1.4.84] - 2026-11-11
 
 Net `skills/` word delta: **+303** by `wc -w` (51884 → 52187): loaded skill text +61 (brainstorming 2035 → 2096,

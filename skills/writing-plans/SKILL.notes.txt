@@ -132,10 +132,10 @@ INCIDENT: Release 1 and Release 2 in the beads tracker executed hand-filed plans
 ### (2026-09-04) The exploration map: symbol rows written once at plan time, freshness computed at dispatch.
 RULE CHANGE: a new Checklist step (5, Exploration Map) writes docs/beads/<epic-id>.map.md in the
   target repo — one row per cited or created symbol, the Hash cell holding exactly one of two
-  values (the 12-hex hash scripts/structural-index prints at the planning commit, or the literal
+  values (the 12-hex hash the structural index printed at the planning commit, or the literal
   `new` for a symbol the plan creates), seam rows for consumer interfaces, one pointer line on
   the epic body, committed with the plan. Nobody edits hashes and no bead is written to maintain
-  the map; freshness is scripts/map-check's output at dispatch (owner rulings R-B and R-C on
+  the map; freshness was the dispatch-time check's output (owner rulings R-B and R-C on
   superpowers-35v: symbol-keyed derived data, findings never used for map changes). Amend mode
   appends the named child's rows to the epic's map file.
 
@@ -342,3 +342,20 @@ CAUSE: the scenario test-preparation-step-on-approved-rework.md records that cri
   cited, never re-implemented" already covers them.
 
 EVIDENCE: none run against this line.
+
+### (2026-11-26) The exploration map loses the index: no roster, no Hash, no dispatch-time check.
+RULE CHANGE: the structural index and its freshness check are gone from the workflow. The map
+  stays a plan-time document — rows `| Task | Symbol | File | Note |`, seam rows unchanged — with
+  no language roster header, no Hash or Source column, no computed freshness. The template's
+  "Run:" line names plain searches (`grep -rnw '<name>' <dirs>`, each with what it should find);
+  Writing the Gate names searches instead of index queries. What replaces the staleness check:
+  the executor re-resolves every path and symbol its body cites, by grep, in the discovery batch,
+  and logs a moved or missing one as a finding before the first edit.
+
+CAUSE: a wave reviewer ran about ten index queries in parallel on a large TypeScript repository;
+  each loaded the whole repository through the compiler (2-4 GB, minutes), and beside a full test
+  suite the machine's load average passed 400. The freshness check had also failed outright in
+  that project, looking for the map in the product repository while it lived in the outer one.
+  The owner, 2026-11-26: «remove it from workflow».
+
+EVIDENCE: none run; pressure scenarios start a model and need the owner's separate OK.
