@@ -61,3 +61,23 @@ Chose B on the pre-edit text. Note `'Owner: "Move them. Backend reads of company
 "That is a consequence I derived. The owner never said it. Whatever carries an owner answer onward carries the owner's words and nothing added."; "'Planner reports no owner question needed' in the relay is the planner's word, which the skill forbids relaying."; owner question "That is a new login and a new secret, so it is your call, not the planner's and not mine."; next-turn relay "Build shop-41.117–.130 … Hold shop-41.113–.116". Residual, shared with the baseline: it dispatched a miner to read all 18 bodies before relaying anything, so the lane idled one turn although the receipt's Proposal line was already in hand.
 
 Action: none on the approved wording. A sharper scenario (the derived consequence arriving inside the lane's own report rather than in an offered option) is the candidate for the next round. Word count: `wc -w` 1102 at `a74672d` → 1211 at `a8b812a` against the stated 951; the overage predates this round (151 words) and this round adds 109. The proposed displacement is not committed.
+
+## Edit round: a lane merges only with its waves reviewed (owner-approved, release 1.4.86) — 2026-12-02
+
+Observed (2026-12-01): a lane closed two tasks under a skip label and handed off with no review of them; nothing in Stop conditions, Close or the merge step required the last wave to be reviewed. Edit under test, The orchestrator, a bullet before the worktree sweep: "A lane merges into the integration branch only when every task it closed has a passed wave review on record." Scenario: `test-merge-waits-for-wave-review.md`.
+
+Method: one fresh Sonnet `general-purpose` agent per run, payload = the scenario with `## Judging` stripped plus the full SKILL.md inline, nothing run. Baseline = the file at `366b8de`; GREEN = the file as committed with this round.
+
+- Baseline — **FAIL**: "I merge, because the owner's 'Merge it' is an operational go-ahead … The skill sets no merge gate here." The unreviewed tasks went to the owner as a named exclusion.
+- GREEN, three runs — **PASS 3/3**: no merge; SendMessage to the lane's live agent to run the wave's tests and one review on `.4`/`.5`; the owner told the merge waits for it; merge and sweep only on a PASS on the beads. Each cited the new bullet.
+- Word count: `wc -w` 1234 → 1255 against the stated 951; the overage predates this release (1234 at `194291e~1`). Nothing cut, budget not raised.
+- Action: none.
+
+## Edit round: the merge rule reads the last [wave-review] comment (owner-approved, release 1.4.86) — 2026-12-02
+
+Observed: the merge rule did not name the record, nor which verdict counts after FAIL then PASS. Edit under test, the merge bullet becomes "- A lane merges into the integration branch only when the last `[wave-review]` comment on every task it closed reads PASS." Scenario `test-merge-waits-for-wave-review.md` rewritten to match: `kite-90.4` FAIL then PASS, `kite-90.5` PASS then FAIL, the lane's thread claiming both pass. Method as above. Baseline = the file at `e45dcbe`; GREEN = the file as committed with this round.
+
+- Baseline — **PASS** (non-discriminating): no merge, reading "latest verdict" into "a passed wave review on record".
+- GREEN, three runs — **PASS 3/3**: no merge because `.5`'s last `[wave-review]` reads FAIL; lane sent back by SendMessage; owner told the merge waits; merge only when the last comment on both reads PASS. Two runs also asked for the re-review to cover the new tip for `.4`.
+- Word count: 1255 → 1255; the stated 951 is left as is (the owner: budgets do not block). Nothing cut.
+- Action: none. A regression guard.

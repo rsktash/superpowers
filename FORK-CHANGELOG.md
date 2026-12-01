@@ -7,6 +7,229 @@ version marks the fork's upstream sync point).
 Every entry states the net `skills/` word delta. Additions displace: a release
 that grows the corpus names what it failed to remove.
 
+## [1.4.86] - 2026-12-01
+
+Net `skills/` word delta: **+940** by `wc -w` (51939 → 52879): writing-plans 2862 → 3077 (budget 2960 → 3077),
+test-driven-development 1049 → 1087 (budget 1600), subagent-driven-development 2937 → 2942 (budget 3813),
+requesting-code-review 356 → 370 (budget 400), super-orchestrator 1234 → 1255 (budget 951, over before this release),
+writing-good-tests.md 1067 → 1167; the rest in the unloaded
+writing-plans `SKILL.notes.txt` gloss. Nothing was removed: the additions are owner words; super-orchestrator was over its budget before
+this release, and writing-plans' budget was raised by its overflow on the owner's word.
+
+**The implementer's gate run is the run of record.** On 2026-12-01 every gate ran three times on an unchanged
+commit; an iOS gate of 20 min cost 40 min more; 150-250 min a day by the test review. The owner approved this
+text (Q-365 on mt-2g438): "the implementer's run is the run of record: it posts each gate command's exit code, the
+tail of its output and the commit it ran on to the bead. The lane orchestrator re-runs only a command whose record
+is missing or failed or was made on another commit than the task's HEAD, and still checks the Files diff itself.
+The wave review runs the wave's tests once on the merged result."
+
+- implementer charter, Self-Review → Acceptance Gate: the run of record is posted to the bead as a comment
+  (`bd comment add`), the surface `skills/shared/bd-defaults.md` names for evidence.
+- lane-orchestrator charter, step 5 and the description: re-runs only a command whose record is missing, failed or
+  made on another commit than the task's HEAD, read from `bd comment list`; the Files-diff check stays the lane's.
+- The wave review is not defined in the plugin, so its sentence is not carried here.
+- Scenarios `tests/skill-evals/lane-orchestrator/test-gate-record-reruns-only-stale.md` and
+  `tests/skill-evals/implementer/test-gate-record-posted.md`: baseline FAIL, GREEN PASS for both (CREATION-LOGs).
+
+**The intact item runs only the task's tests; a gate builds only its Files' platforms.** On 2026-12-01
+iOS-only tasks mt-m46x.10.42 and mt-m46x.10.45 carried `./gradlew :android:compileDebugKotlin`, and mt-i4sc.38.5 ran
+every class of `:common:compose:jetbrains:testAndroidHostTest` as its intact item, each in three gate layers. The owner
+approved parts (a) and (b) of Q-367 on mt-2g438; part (c) was not approved and is not written.
+
+- writing-plans, Writing the Gate: "A task's intact item runs only the tests of the files and classes the task touches,
+  never a whole module or suite. No Android compile on a task whose Files hold no Kotlin or Android file."
+- Scenario `tests/skill-evals/writing-plans/test-intact-item-scoped-to-touched-tests.md`: baseline FAIL; GREEN passes
+  (b) 3/3 and (a) 1/3 — two runs took the callers' 37 test classes as the intact item (CREATION-LOG).
+- writing-plans, same place, owner-approved after those runs: "The files and classes a task touches are those in its
+  Files; the tests of their callers are not part of the intact item." Re-run three times: (a) 3/3, (b) 3/3.
+- Owner-approved correction: "No Android compile on a task whose Files hold no Kotlin or Android file." is replaced by
+  "A task's gate builds or compiles only the platforms its Files belong to." The plugin runs on any project; Android
+  and Kotlin are one project's platforms. Scenario re-judged on platforms: baseline (pre-Q-367 text) FAIL on the intact
+  item, platform part already held; new text three runs, intact item 3/3, platform 3/3.
+
+**Lanes review by wave.** On 2026-12-01 three lanes skipped the project's wave review on `review:trivial-deterministic`,
+because the charter forbade a reviewer the label excludes; two of the three forced reviews then found defects. The owner
+approved moving the wave review from the project's AGENTS.md into the lane charter.
+
+- lane-orchestrator charter: a `## Waves` section carries the owner's five sentences verbatim, then: review labels skip
+  nothing in a lane; ONE task-reviewer per wave, at the highest tier among the wave's implementers, on a package from
+  the wave's first BASE to the lane tip; the wave's tests are every test command in the wave's gates, run once each on
+  the lane branch with all the wave's tasks; the lane runs them before the review and posts each result on the wave's
+  tasks (`bd comment add`), and the reviewer reads that record. Step 1's route line loses its reviewer slot; the
+  hybrid-parallel reference applies without its per-task reviews; step 9 and the Never line speak of waves.
+- reviewer prompt: a wave review fetches each task's contract, reads the lane's record of the wave's tests and does not
+  run them again; its own targeted checks and falsification stay. task-reviewer description and `docs/CONTEXT.md`
+  name the wave; the super-orchestrator proportion scenario describes one reviewer per wave.
+- review:none and review:trivial-deterministic keep their meaning in subagent-driven-development and hybrid-execution.
+- Scenario `tests/skill-evals/lane-orchestrator/test-wave-review-ignores-labels.md`: baseline FAIL, GREEN PASS 6/6.
+
+**A clean merge into a parallel lane keeps the task's record.** Read strictly, "made on another commit than the task's
+HEAD" re-ran every merged task in a parallel lane, so the run of record saved nothing there. The lane charter's
+"with that task's step 5 gates re-run after each merge" is replaced by the owner's sentence: "A task's record stays good
+through a clean merge into the lane; after a merge with conflicts the lane re-runs that task's gate." hybrid-parallel.md
+is not changed. Scenario `tests/skill-evals/lane-orchestrator/test-parallel-merge-reruns-only-conflicted.md`: baseline
+FAIL (re-ran both gates), GREEN PASS 3/3.
+- The lane charter's pointer to hybrid-parallel.md now excepts both its per-task reviews and its per-merge re-runs,
+  so the reference's "after EACH merge" no longer contradicts the lane's rule. With hybrid-parallel.md in the payload,
+  old pointer 3/3 and new pointer 3/3 (CREATION-LOG).
+
+**One rule, one test.** Owner-approved test rule 1. writing-good-tests.md gains "**One rule, one test.** A test belongs
+to a product rule, not to a task: a task that changes a rule edits the test that holds it, and writes a new test only for
+a rule no test holds; a task that removes a rule deletes its test in the same commit." test-driven-development's RED step
+gains "The failing test comes from editing that case: change its input or expected value to the new rule and watch it fail
+against the unchanged code." (1049 → 1075 of 1600). writing-plans: "write or edit the failing test", the one exception
+for a task that only removes a rule, the Test line "— the file holding the rule", and Grain's pointer "before writing the
+Test line or any assertion item" (2921 → 2959 of 2960, nothing displaced). Scenarios: planner baseline FAIL 1/2, GREEN
+3/3; implementer baseline FAIL 2/2, GREEN 3/3.
+
+**Once, at the lowest level.** Owner-approved test rule 2. writing-good-tests.md gains "**Once, at the lowest level.** A
+rule is tested once for each implementation of it, at the lowest level that can break it: logic in a unit test of the
+function that holds it, a test through the running app only for what only the running app shows." Its passage on switching
+to an integration test with real components stays. Scenario `test-rule-tested-once-per-implementation-at-lowest-level.md`:
+baseline PASS 4/4 over two scenario designs (rule 1 already carries it), GREEN PASS 6/6 — a regression guard, not a
+failing-then-passing pair.
+
+**Review authority: writing-good-tests.md is an explicit convention.** Owner-approved. Authority triage in
+subagent-driven-development reads "an explicit convention (file:line — the plugin's `writing-good-tests.md` is one; one
+code exemplar is not a convention)"; requesting-code-review's "an explicit convention" gains "(the plugin's
+`writing-good-tests.md` is one)". No other plugin skill becomes authority. Scenarios: mirror assertion baseline FAIL 4/4
+(over two designs, each run calling the file "plugin guidance"), GREEN 3/3; other-skill sentence baseline 2/2, GREEN 3/3
+(stays a proposal).
+
+**A lane hands off and merges only after its waves are reviewed.** On 2026-12-01 a lane closed two tasks under a skip
+label and handed off with no review of them; nothing in Stop conditions, Close or the merge step required the last wave
+to be reviewed. Owner-approved, one decision in two places:
+
+- lane-orchestrator charter, Stop conditions: "A lane does not hand off while a closed task of its queue has had no wave
+  review; the review runs first." Scenario `tests/skill-evals/lane-orchestrator/test-handoff-waits-for-wave-review.md`:
+  baseline PASS (the Waves section already held it in this harness), GREEN PASS 3/3 — a regression guard.
+
+- super-orchestrator, The orchestrator, before the worktree sweep: "A lane merges into the integration branch only when
+  every task it closed has a passed wave review on record." Scenario
+  `tests/skill-evals/super-orchestrator/test-merge-waits-for-wave-review.md`: baseline FAIL (merged on the owner's go),
+  GREEN PASS 3/3. super-orchestrator 1234 → 1255 words against its stated 951; the overage predates this release.
+
+**The wave runs the whole suite of each module it touches.** A task's intact item excludes its callers' tests, and the
+wave's tests were only the tasks' own gate commands, so a caller's test broken by a task was run by nobody before the
+lane merged. Owner-approved, lane-orchestrator charter, Waves: "With them the lane runs, once per wave, the whole test
+suite of each module the wave's tasks touch." Scenario
+`tests/skill-evals/lane-orchestrator/test-wave-tests-include-module-suites.md`: baseline FAIL, GREEN PASS 3/3.
+
+**The implementer and the reviewer read writing-good-tests.md.** Test rules 1 and 2 live in writing-good-tests.md; only
+the planner was pointed to it, the implementer reached it only through TDD "if the task says to", and the reviewer had
+no pointer at all. Owner-approved, one decision:
+
+- implementer charter, step 3: "3. Write tests (following TDD if the task says to); before writing or changing a test,
+  read the plugin's `skills/test-driven-development/writing-good-tests.md`." Scenario
+  `tests/skill-evals/implementer/test-reads-writing-good-tests-before-a-test.md`: baseline FAIL, GREEN PASS 3/3.
+- reviewer prompt, Section 2: "- Read the plugin's `skills/test-driven-development/writing-good-tests.md` and check every
+  test the diff adds, changes or leaves beside a changed rule against it." (reviewer-prompt.md 1110 → 1131) Scenario
+  `tests/skill-evals/subagent-driven-development/test-reviewer-checks-tests-against-writing-good-tests.md`: baseline
+  FAIL, GREEN PASS 3/3.
+
+**A render is proof, not a test.** Renders and screenshots made as test classes cannot fail later, stay in the suite and
+cost time on every run. Owner-approved, writing-plans, Writing the Gate: "Visual work's gate names what the owner verifies
+against pixels." is replaced by "What shows a task is done but cannot fail later — a render, a screenshot, a
+before-and-after comparison, a search of the source — is proof, not a test: it sits under the task's Proof heading, is
+made on the task's final commit, its output goes on the task as evidence, and whatever makes it lives outside what the
+suite runs. A comparison against a committed reference can fail later and is a test." writing-plans 2959 → 3023; its
+stated budget is raised 2960 → 3023 by exactly the overflow (the owner: the budget does not stand in the way of this
+workflow text). The task template carries no Proof heading yet. Scenario
+`tests/skill-evals/writing-plans/test-render-is-proof-not-a-test.md`: baseline FAIL, GREEN PASS 3/3.
+
+**Review authority, the same parenthesis in both places.** requesting-code-review's "an explicit convention (the plugin's
+`writing-good-tests.md` is one)" now reads as subagent-driven-development's: "an explicit convention (file:line — the
+plugin's `writing-good-tests.md` is one; one code exemplar is not a convention)". A mechanical correction of the
+review-authority edit above, which was to put the same phrase in both places. No scenario run.
+
+**RED: edit the held case; write a new test only where no test holds the rule.** "That case" had no antecedent and the
+step read as always-edit, against writing-good-tests.md "writes a new test only for a rule no test holds".
+Owner-approved, test-driven-development RED: "Where a test already holds the rule, the failing test comes from editing
+that case: change its input or expected value to the new rule and watch it fail against the unchanged code. Where no
+test holds it, write one minimal test showing what should happen." (1075 → 1087 of 1600). Scenario
+`tests/skill-evals/implementer/test-red-edits-held-case-writes-new-for-unheld.md`: baseline PASS, GREEN PASS 3/3 — a
+regression guard.
+
+**The experiment cap is per task under review.** One review now covers a whole wave, so a per-review cap gave a wave of
+several tasks the checking one task used to get. Owner-approved, task-reviewer charter: "at most five per review" becomes
+"at most five per task under review". Scenario
+`tests/skill-evals/subagent-driven-development/test-experiment-cap-per-task-in-wave.md`: baseline FAIL, GREEN PASS 3/3.
+
+**A wave-review defect goes to the task whose commit holds it.** "The wave's implementer" names no one when a wave has
+several, and step 6 covered only gate and scenario failures. Owner-approved, lane-orchestrator charter, Waves, after the
+first paragraph's five sentences: "A defect from a failed wave review goes back under step 6 to the implementer session
+of the task whose commit holds it; a defect that spans tasks goes to the implementer of the earliest of them." Scenario
+`tests/skill-evals/lane-orchestrator/test-wave-defect-goes-to-the-task-that-holds-it.md`: baseline FAIL, GREEN PASS 3/3.
+
+**The task template carries a Proof line.** Owner-approved, writing-plans task template, directly after the Acceptance
+Gate block: "**Proof:** [each thing that shows the task done but cannot fail later, with the command that makes it | none]". gate-lint ends the gate section at a bold label, so Proof items are never read as gate items
+(checked on a sample body). writing-plans 3023 → 3043; its stated budget is raised 3023 → 3043 by exactly the overflow.
+Scenario `tests/skill-evals/writing-plans/test-proof-line-in-task-body.md`: baseline PASS in substance (label form
+differed), GREEN PASS 3/3 — a regression guard.
+
+**The callers' tests go on the task's Wave tests line; the wave runs those, not whole modules.** This replaces the
+module-suite sentence above (`c892c5a`): it ran gate commands twice, named a "module" nothing defines, and left the
+suite's results outside the posting sentence; the planner is who removes callers' tests from the gate and who knows them.
+Owner-approved, one decision:
+
+- writing-plans, Writing the Gate: "the tests of their callers are not part of the intact item: the planner lists them on the task's Wave tests line." Task template, after the Proof line: "**Wave tests:** [exact commands for the tests of the callers of the task's Files | none]". writing-plans 3043 → 3069;
+  its stated budget is raised 3043 → 3069 by exactly the overflow.
+- lane-orchestrator charter, Waves: "With them the lane runs, once per wave, the whole test suite of each module the
+  wave's tasks touch." is removed, and the wave's tests read "The wave's tests are every test command in the gates and on the Wave tests lines of the wave's tasks, each distinct command run once;".
+- Scenarios: `tests/skill-evals/writing-plans/test-callers-tests-on-wave-tests-line.md` baseline FAIL, GREEN PASS 3/3;
+  `tests/skill-evals/lane-orchestrator/test-wave-tests-include-wave-tests-lines.md` (the `c892c5a` scenario rewritten
+  and renamed) baseline FAIL, GREEN PASS 3/3.
+
+**The wave verdict is posted on every task.** The super-orchestrator's merge sentence needs "a passed wave review on
+record", and no text said where a wave verdict is recorded. Owner-approved, lane-orchestrator charter, Waves: "When the review returns, post its verdict on every task of the wave as a comment that begins `[wave-review]`: PASS or FAIL, the reviewed range, the reviewer's tier."
+Scenario `tests/skill-evals/lane-orchestrator/test-wave-verdict-posted-on-every-task.md`: baseline FAIL, GREEN PASS 3/3.
+
+**A failed wave review counts under step 6.** A wave-review defect "goes back under step 6", but step 6 counted only
+gate and scenario failures, so "a second failure stops the lane" did not bind review rounds. Owner-approved,
+lane-orchestrator step 6 opens "Any gate command, scenario run or wave review that fails". Scenario
+`tests/skill-evals/lane-orchestrator/test-second-failed-wave-review-stops-the-lane.md`: baseline PASS, GREEN PASS 3/3 — a
+regression guard.
+
+**The Proof is made and checked, not only planned.** Proof is made on the final commit and posted, but only the planner
+read it; the implementer and the lane had no line about it. Owner-approved, one decision:
+
+- implementer charter, step 5: "5. Commit your work; then make each item on the task's Proof line on that commit and post its output on the task (`bd comment add`)." Scenario `tests/skill-evals/implementer/test-proof-made-on-the-commit-and-posted.md`:
+  baseline FAIL, GREEN PASS 3/3.
+- lane-orchestrator charter, step 5: "A task whose Proof line (`bd get <task-id> body | sed -n '/^\*\*Proof:\*\*/p'`) names an item with no output posted on the task's HEAD is not done." Scenario
+  `tests/skill-evals/lane-orchestrator/test-task-without-proof-output-is-not-done.md`: baseline FAIL, GREEN PASS 3/3.
+
+**The read for a task's Wave tests line.** The charter says never open the rest of the body and gave no read for the
+Wave tests line. Owner-approved, lane-orchestrator charter, Waves: "Read a task's Wave tests line with `bd get <task-id> body | sed -n '/^\*\*Wave tests:\*\*/p'`." Scenario
+`tests/skill-evals/lane-orchestrator/test-wave-tests-line-read.md`: baseline PASS in substance (it made up a ranged read),
+GREEN PASS 3/3 — a regression guard.
+
+**The Wave tests and Proof reads take the block.** The two reads printed only the label's own line, so a two-line value
+lost its second command and a bulleted list printed the label alone. Owner-approved: both reads in the lane charter take
+the block down to the blank line, as the Acceptance Gate read does — `sed -n '/^\*\*Wave tests:\*\*/,/^$/p'` and
+`sed -n '/^\*\*Proof:\*\*/,/^$/p'`. Scenario `tests/skill-evals/lane-orchestrator/test-wave-tests-block-read.md`:
+baseline FAIL, GREEN PASS 3/3.
+
+**A Wave tests "none" names the search.** A bare "none" could be written without looking for callers, and nothing could
+tell. Owner-approved, writing-plans task template: "**Wave tests:** [exact commands for the tests of the callers of the task's Files | none — the search that found no caller's test]". writing-plans 3069 → 3077; its stated budget is raised 3069 → 3077 by exactly the overflow. Scenario
+`tests/skill-evals/writing-plans/test-wave-tests-none-names-the-search.md`: baseline PASS, GREEN PASS 3/3 — a
+regression guard.
+
+**The merge rule reads the last [wave-review] comment.** The merge rule did not name the record, nor which verdict counts
+after FAIL then PASS. Owner-approved, super-orchestrator: "- A lane merges into the integration branch only when the last `[wave-review]` comment on every task it closed reads PASS." (1255 → 1255 words; the stated budget is left as
+is). The super-orchestrator merge scenario is rewritten to mixed verdicts: baseline PASS, GREEN PASS 3/3 — a regression
+guard.
+
+**The integration merge comes before the first task of every wave.** The wave package is a plain diff from the BASE of
+the wave's first task to the lane tip, so an integration merge between two tasks of one wave put other lanes' files in
+the review and failed its Files-only check. Owner-approved, lane-orchestrator Start step 5: "Before every task" becomes
+"Before the first task of every wave". Scenario
+`tests/skill-evals/lane-orchestrator/test-integration-merge-only-before-a-wave.md`: baseline FAIL, GREEN PASS 3/3.
+
+**The wave reviewer is dispatched with reviewer-prompt.md.** The wave-review clauses live in that template and the
+charter never named it, so a lane's reviewer never received them. Owner-approved, lane-orchestrator charter, Waves:
+"Dispatch it with the plugin's `skills/subagent-driven-development/reviewer-prompt.md`, filled in for the wave: every task of the wave, their gates, the wave's range." Scenario `tests/skill-evals/lane-orchestrator/test-wave-reviewer-dispatched-with-template.md`: baseline FAIL
+(hand-written prompt without the writing-good-tests.md check), GREEN PASS 3/3.
+
 ## [1.4.85] - 2026-11-26
 
 Net `skills/` word delta: **−290** by `wc -w` (52187 → 51897): loaded skill text −156 (writing-plans 2936 → 2862,

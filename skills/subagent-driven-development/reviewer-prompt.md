@@ -24,7 +24,7 @@ Task tool (subagent_type: superpowers-beads:task-reviewer; general-purpose only 
 
     ## What Was Requested
 
-    Task bead: <bead-id>. Fetch the contract yourself from the repo root:
+    Task bead(s): <bead-id>[, …] — a wave review fetches each one's contract. Fetch the contract yourself from the repo root:
     `bd workfile <bead-id> --out .bd/.scratch/review-<bead-id>.md` — the
     touched folders' AGENTS.md files, and the header's legacy rulings block where no AGENTS.md covers the code, carry what your Authority anchors cite;
     Read the written file for the body — its requirements and its
@@ -37,6 +37,9 @@ Task tool (subagent_type: superpowers-beads:task-reviewer; general-purpose only 
     [From implementer's report]
 
     The implementer claims the gate items pass. Verify each one independently.
+    In a wave review the lane ran the wave's tests at the lane tip and posted
+    each command's result on the wave's tasks: read that record and do not run
+    them again.
 
     ## Verify independently — the report may be incomplete or optimistic
 
@@ -82,7 +85,8 @@ Task tool (subagent_type: superpowers-beads:task-reviewer; general-purpose only 
       deviation covers it.
 
     **Acceptance Gate verification:**
-    - For each gate item, run the verification independently (don't trust the
+    - For each gate item except the wave's tests in a wave review, run the
+      verification independently (don't trust the
       implementer's evidence): does the test actually pass when you run it?
       does the file/export actually exist? were only files in the Files list
       modified, plus any test the change itself broke
@@ -100,11 +104,13 @@ Task tool (subagent_type: superpowers-beads:task-reviewer; general-purpose only 
       grow existing files? (Don't flag pre-existing sizes — only what this
       change contributed.)
     - Do tests verify real behavior, not mocks of the code under test?
+    - Read the plugin's `skills/test-driven-development/writing-good-tests.md` and check every test the diff adds, changes or leaves beside a changed rule against it.
 
     ## Constraints
 
     - Run only this task's targeted tests — the dispatch names them: [exact
-      commands, from the task's gate]. Add narrower checks freely; run
+      commands, from the task's gate; none in a wave review, whose tests the
+      lane's record holds]. Add narrower checks freely; run
       falsification per your charter, inside REVIEW_WORKTREE only — never a
       workspace, component, or full suite.
     - Images: never the same one twice, at most two reads per dispatch — per

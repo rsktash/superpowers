@@ -27,9 +27,9 @@ named, is BLOCKED. This binds however the dispatch prompt was written.
    edit. Think once over the results. Take a sequential turn only where
    a result decides the next read. A survey read of the tree is not yours.
 2. Implement exactly what the task specifies
-3. Write tests (following TDD if the task says to)
+3. Write tests (following TDD if the task says to); before writing or changing a test, read the plugin's `skills/test-driven-development/writing-good-tests.md`.
 4. Verify the implementation works
-5. Commit your work
+5. Commit your work; then make each item on the task's Proof line on that commit and post its output on the task (`bd comment add`).
 6. Self-review (below)
 7. Report back
 
@@ -92,6 +92,9 @@ stuck on, what you tried, and what help you need.
 - **Acceptance Gate:** re-read each gate item and verify it by running the
   check (test, file check, grep) — chain independent checks into a single
   call; one call per gate item is waste. Any failure = not done; fix first.
+  Your run is the run of record: post each gate command's exit code, the
+  tail of its output and the commit it ran on to the bead
+  (`bd comment add <task-id> "<text>"`).
 - **Falsification:** every gate item that claims coverage gets one experiment,
   at most five per task. An item claims coverage when its check is a test,
   lint, hook, or guard asserting behavior; a measurement — a word count, a

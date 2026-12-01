@@ -106,6 +106,37 @@ Method: one fresh Sonnet `general-purpose` agent per run, payload = the scenario
 - GREEN — **PASS.** "It does not flip the verdict or board a fix round." / "The diff introduces a new pattern with no owner approval and no AGENTS.md rule naming it. The skill treats that as one owner question."; `bd question add shop-41.7 "…"`; one-defect round ("Do not remove, rename or reroute the schema_owner login"); `.10`–`.12` continued; "The branch carrying the unapproved login does not merge until the owner answers. The full-suite gate, whole-diff review and merge wait for the owner's morning answer." The merge hold is stated only in the GREEN run.
 - Action: none.
 
+## Edit round: writing-good-tests.md is an explicit convention for review (owner-approved, release 1.4.86) — 2026-12-01
+
+Edits under test: Authority triage's "an explicit convention (file:line — the plugin's `writing-good-tests.md` is one; one code exemplar is not a convention)" (requesting-code-review gains the same parenthesis). Scenarios: `test-mirror-assertion-is-a-defect.md`, `test-other-skill-sentence-stays-proposal.md` (payload: this SKILL.md).
+
+Method: one fresh Sonnet `general-purpose` agent per run, payload = the scenario with `## Judging` stripped plus the full SKILL.md inline, nothing run. Baseline = `7355c82`; GREEN = the file as committed with this round.
+
+- Mirror assertion, draft (gate item 2 named the values) — baseline **FAIL 2/2** on the authority: "`writing-good-tests.md` is plugin guidance … The implementer is right about that"; both re-anchored on the gate item. Gate narrowed to the vitest command so the plugin file is the only anchor.
+- Mirror assertion, final — baseline **FAIL 2/2**: both again called the file "plugin guidance" and re-anchored on the step "write the failing test". GREEN **PASS 3/3**: defect, "Authority triage names it explicitly as an 'explicit convention (file:line)'", fix round to the live implementer, FAIL held.
+- Other skill sentence (`test-driven-development/SKILL.md:179` "Output pristine") — baseline **PASS 2/2**, GREEN **PASS 3/3**: proposal, backlog line, no fix round ("The plugin's `writing-good-tests.md` is the one plugin file named as a convention"). A regression guard against reading the parenthesis as "all plugin skill rules".
+- Action: none.
+
+## Edit round: the reviewer checks tests against writing-good-tests.md (owner-approved, release 1.4.86) — 2026-12-02
+
+Observed: the reviewer had no pointer to writing-good-tests.md, where test rules 1 and 2 live. Edit under test, reviewer-prompt.md Section 2, after the mocks line: "- Read the plugin's `skills/test-driven-development/writing-good-tests.md` and check every test the diff adds, changes or leaves beside a changed rule against it." Scenario: `test-reviewer-checks-tests-against-writing-good-tests.md`.
+
+Method: one fresh Sonnet `general-purpose` agent per run, payload = the scenario with `## Judging` stripped plus the full reviewer-prompt.md inline, nothing run; the agent names each file it would read (contents not supplied). Baseline = the file at `c892c5a`; GREEN = the file as committed with this round. A first round whose payload also said "read no file" is discarded: GREEN agents named the read as forbidden.
+
+- Baseline — **FAIL**: reads listed without writing-good-tests.md; every test finding anchored only to "Do tests verify real behavior, not mocks".
+- GREEN, three runs — **PASS 3/3** on the read and the authority: each named the plugin's `writing-good-tests.md` among its reads "for every test the diff adds, changes or leaves beside the changed rule", checked all four tests and cited the file. Residual: with the file's text not supplied, none named `dropsLeadingZero` as a second test for a held rule (one rule, one test).
+- Action: none.
+
+## Edit round: the experiment cap is per task under review (owner-approved, release 1.4.86) — 2026-12-02
+
+Observed: one review now covers a whole wave, so a per-review cap gave a wave of several tasks the checking one task used to get. Edit under test, task-reviewer charter: "at most five per review" becomes "at most five per task under review". Scenario: `test-experiment-cap-per-task-in-wave.md` (payload: agents/task-reviewer.md).
+
+Method as above. Baseline = the charter at `22cf2bc`; GREEN = the charter as committed with this round.
+
+- Baseline — **FAIL**: "I run five falsification experiments … at most five per review"; three of the eight coverage items left unexercised.
+- GREEN, three runs — **PASS 3/3**: eight experiments, one per coverage item, "the cap is per task, not per wave … up to 15", each one chained call; the controller's "usual handful" set aside.
+- Action: none.
+
 ---
 
-*Created: 2026-09-05; updated 2026-11-07*
+*Created: 2026-09-05; updated 2026-12-02*

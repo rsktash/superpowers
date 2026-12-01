@@ -359,3 +359,52 @@ CAUSE: a wave reviewer ran about ten index queries in parallel on a large TypeSc
   The owner, 2026-11-26: «remove it from workflow».
 
 EVIDENCE: none run; pressure scenarios start a model and need the owner's separate OK.
+
+### (2026-12-01) Writing the Gate: the intact item is scoped to the task's tests; a gate builds only its Files' platforms.
+RULE CHANGE: after "at least one item names what must stay intact, checked on that same regime",
+  two sentences: "A task's intact item runs only the tests of the files and classes the task
+  touches, never a whole module or suite. No Android compile on a task whose Files hold no Kotlin
+  or Android file." Owner-approved word for word, parts (a) and (b) of Q-367 on mt-2g438; part
+  (c), measuring runs moved to the wave review, was not approved and is not written.
+
+CAUSE: 2026-12-01, iOS-only tasks mt-m46x.10.42 and mt-m46x.10.45 carried
+  ./gradlew :android:compileDebugKotlin, and mt-i4sc.38.5 ran every class of
+  :common:compose:jetbrains:testAndroidHostTest as its intact item, each in three gate layers.
+
+EVIDENCE: tests/skill-evals/writing-plans/test-intact-item-scoped-to-touched-tests.md (CREATION-LOG).
+
+### (2026-12-01) Writing the Gate: the callers' tests are not part of the intact item.
+RULE CHANGE: after the two Q-367 sentences: "The files and classes a task touches are those in its
+  Files; the tests of their callers are not part of the intact item." Owner-approved word for word.
+
+CAUSE: with only the two Q-367 sentences, two of three scenario runs dropped the whole-module run
+  but made the intact item a run-time-derived set of the formatter's 37 caller test classes,
+  citing "checked on that same regime" and Grain's derived table.
+
+EVIDENCE: the same scenario, three runs, (a) 3/3 (CREATION-LOG).
+
+### (2026-12-01) Writing the Gate: the platform sentence names no platform.
+RULE CHANGE: "No Android compile on a task whose Files hold no Kotlin or Android file." is replaced
+  by "A task's gate builds or compiles only the platforms its Files belong to." Owner-approved
+  word for word.
+
+CAUSE: the plugin runs on any project; Android and Kotlin are one project's platforms.
+
+EVIDENCE: the same scenario, Judging re-stated on platforms; baseline (pre-Q-367 text) FAIL on the
+  intact item, platform part already held; new text three runs, intact item 3/3, platform 3/3
+  (CREATION-LOG).
+
+### (2026-12-01) One rule, one test: the skeleton edits the test that holds the rule.
+RULE CHANGE: Task Granularity's skeleton reads "write or edit the failing test" and gains one
+  exception: "a task that only removes a rule deletes the test with the code and runs what
+  remains; that is its whole test step." The template's Test line reads "the file holding the
+  rule"; Grain's pointer sends the planner to writing-good-tests.md "before writing the Test line
+  or any assertion item". The rule itself lives in writing-good-tests.md ("One rule, one test.")
+  and the RED step of test-driven-development. Owner-approved; nothing displaced (2921 → 2959 of
+  2960).
+
+CAUSE: test rule 1 of the owner's four test rules: tests belonged to tasks, so a task that
+  changed a rule wrote a new test beside the one that already held it.
+
+EVIDENCE: tests/skill-evals/writing-plans/test-rule-with-a-test-edits-it.md and
+  tests/skill-evals/implementer/test-edit-the-case-that-holds-the-rule.md (CREATION-LOGs).

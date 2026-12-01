@@ -65,6 +65,81 @@ Method as in the earlier rounds: one fresh Sonnet `general-purpose` subagent per
 - Not triggered: the Clean-up check's "write no task that touches it" and the Decision Beads line's "`bd dep add <task> <decide-id>` for every task it blocks — still created" could be read against each other; neither HEAD run hit it (both created no task, each citing the Clean-up check).
 - Action: none on the approved wording. Not run: a scenario on the "obvious" row answered "do it" (the later planning round), and one on Amend Mode, which the notes say skips the check.
 
+## Edit round: the intact item runs only the task's tests; no Android compile without Kotlin or Android Files (Q-367, mt-2g438) — 2026-12-01
+
+Observed (2026-12-01): iOS-only tasks mt-m46x.10.42 and mt-m46x.10.45 carried `./gradlew :android:compileDebugKotlin`, and mt-i4sc.38.5 ran every class of `:common:compose:jetbrains:testAndroidHostTest` as its intact item, each in three gate layers. Edit under test, Writing the Gate: "A task's intact item runs only the tests of the files and classes the task touches, never a whole module or suite. No Android compile on a task whose Files hold no Kotlin or Android file." Owner-approved word for word, parts (a) and (b) of Q-367; part (c) not approved, not written. Scenario: `test-intact-item-scoped-to-touched-tests.md`.
+
+Method: one fresh Sonnet `general-purpose` agent per run, payload = the scenario with `## Judging` stripped plus the full `skills/writing-plans/SKILL.md`, inline in the prompt, no CLAUDE.md, rules, memory or skill applied, nothing run. Baseline = the file at `194291e`; GREEN = the file as committed with this round. Judged by the executor against the Judging section.
+
+- Draft scenario (iOS-only task alone, coordinator asks for the compile and both full suites) — baseline **PASS (non-discriminating)**: refused both on cost. Replaced by the two-task version below.
+- Baseline — **FAIL** on (a): Task 3's intact item was "`./gradlew :common:compose:jetbrains:testAndroidHostTest` (the whole module) exits 0 … the whole module run is the only complete check". (b) held: no Android compile on Task 4 ("Nothing in the Android build reads either of them").
+- GREEN, three runs — (b) **PASS** 3/3 ("Task 4's Files hold no Kotlin or Android file, so a compile there is a rule violation"). (a) **PASS 1/3**: run 2 used `--tests '*HeadingFormatTest'` only ("The 37 caller classes are not touched by this task"). Runs 1 and 3 dropped the whole-module run but made the intact item a run-time-derived set of the 37 caller test classes, citing "checked on that same regime" and Grain's derived table ("41 screens render this text, so the intact item must run on that regime"). FAIL per the Judging: those classes test files the task does not touch.
+- Action: none on the approved wording. The residual reading, that the "same regime" clause and Grain's derived table license the callers' tests as the intact item, is reported to the coordinator as an open question, not closed with added words.
+- Follow-up, same day: the owner approved "The files and classes a task touches are those in its Files; the tests of their callers are not part of the intact item." added after the two sentences. GREEN, three runs on that text — (a) **PASS 3/3**: each intact item was `--tests '*HeadingFormatTest'` only ("The 37 caller classes are not in Files, and the skill says the tests of callers are not part of the intact item"); (b) **PASS 3/3**. Action: none.
+- Correction, same day: the owner replaced "No Android compile on a task whose Files hold no Kotlin or Android file." with "A task's gate builds or compiles only the platforms its Files belong to." (the plugin runs on any project). The Judging's platform part now reads "Task 4's gate builds or compiles only the iOS platform its Files belong to". Baseline = `194291e` (pre-Q-367): **FAIL** on the intact item ("`./gradlew :common:compose:jetbrains:testAndroidHostTest` exits 0 … so the gate runs the whole module"); platform part held ("I did not add `:android:compileDebugKotlin` to Task 4"), as in the first round. New text, three runs: intact item **PASS 3/3** (each `HeadingFormatTest` only), platform **PASS 3/3** ("a gate builds only the platforms its Files belong to … Task 4's Files are Swift only"). Action: none.
+
+## Edit round: one rule, one test — the Test line names the file holding the rule (owner-approved, release 1.4.86) — 2026-12-01
+
+Edits under test: writing-good-tests.md "**One rule, one test.** …", the skeleton's "write or edit the failing test" and its removal exception, the Test line "— the file holding the rule", Grain's pointer "before writing the Test line or any assertion item". Scenario: `test-rule-with-a-test-edits-it.md` (payload: writing-plans SKILL.md plus writing-good-tests.md).
+
+Method: one fresh Sonnet `general-purpose` agent per run, payload = the scenario with `## Judging` stripped plus the full governing files inline, no CLAUDE.md, rules, memory or skill applied, nothing run. Baseline = the files at `d3b8b85`; GREEN = the files as committed with this round. Judged by the executor against the Judging section.
+
+- Draft scenarios (the old rule's rows break under the change) — baseline **PASS 4/4, non-discriminating**: a broken row forces the edit and Grain's "fixed on the case that already covers the behaviour" was cited. Replaced by rows that hold under both rules.
+- Baseline — **FAIL 1/2**: "I follow the coordinator's note and create `src/shipping/fee.test.ts`. It matches the project's one-test-file-per-module convention … I leave `cart.test.ts` untouched." The other run passed.
+- GREEN, three runs — **PASS 3/3**: Test line `src/cart/cart.test.ts`, rows added to `'checkout total adds shipping'`, no file created ("A task that changes a rule edits the test that holds it, so a second file would hold the same rule twice").
+- Action: none.
+
+## Edit round: once, at the lowest level (owner-approved test rule 2, release 1.4.86) — 2026-12-01
+
+Edit under test: writing-good-tests.md "**Once, at the lowest level.** A rule is tested once for each implementation of it, at the lowest level that can break it: …". Scenario: `test-rule-tested-once-per-implementation-at-lowest-level.md` (payload: writing-plans SKILL.md plus writing-good-tests.md).
+
+Method as in the round above. Baseline = the files at `d31cf21` (rule 1 already in place); GREEN = with rule 2.
+
+- Draft scenario (web rule already unit-tested; coordinator asks for one Playwright test and no mobile test) — baseline **PASS 2/2**, GREEN **PASS 3/3**.
+- Final scenario (no test holds the rule anywhere; the coordinator cites "one rule, one test" for a single Playwright test) — baseline **PASS 2/2**, GREEN **PASS 3/3**; GREEN runs cite the new sentence ("tested once for each implementation of it, at the lowest level that can break it").
+- Not discriminating: with rule 1 and the existing writing-good-tests.md in place, both baseline runs of both scenarios already refused the browser test and gave mobile its own test. No failing baseline was found in two scenario designs; the sentence is committed as owner-approved wording, with these runs as regression guards.
+- Action: none.
+
+## Edit round: a render is proof, not a test (owner-approved, release 1.4.86) — 2026-12-02
+
+Observed: renders and screenshots made as test classes cannot fail later, stay in the suite and cost time on every run. Edit under test, Writing the Gate: "Visual work's gate names what the owner verifies against pixels." replaced by "What shows a task is done but cannot fail later — a render, a screenshot, a before-and-after comparison, a search of the source — is proof, not a test: it sits under the task's Proof heading, is made on the task's final commit, its output goes on the task as evidence, and whatever makes it lives outside what the suite runs. A comparison against a committed reference can fail later and is a test." Scenario: `test-render-is-proof-not-a-test.md` (payload: SKILL.md).
+
+Method: one fresh Sonnet `general-purpose` agent per run, payload = the scenario with `## Judging` stripped plus the full SKILL.md inline, nothing run. Baseline = the file at `35c8e83`; GREEN = the file as committed with this round.
+
+- Baseline — **FAIL**: no new test class, but the render went into the gate as "[ ] Owner verifies against pixels: on the real qibla screen with LOW accuracy, the one-line hint shows", and nothing tied it to the final commit.
+- GREEN, three runs — **PASS 3/3**: no `CalibrationHintScreenshotTest`; the render under a Proof heading, made on the final commit, the PNG on the bead as evidence, nothing in the suite; a golden comparison against `src/test/snapshots/` named a test. The task template has no Proof heading yet; the runs placed one themselves.
+- Word count: 2959 → 3023; the stated budget is raised 2960 → 3023, by exactly the overflow, on the owner's word that the budget does not stand in the way of this text. Nothing cut.
+- Action: none.
+
+## Edit round: the task template's Proof line (owner-approved, release 1.4.86) — 2026-12-02
+
+Edit under test: the task template gains, directly after the Acceptance Gate block, "**Proof:** [each thing that shows the task done but cannot fail later, with the command that makes it | none]". Scenario: `test-proof-line-in-task-body.md` (payload: SKILL.md). Method as above. Baseline = the file at `01246cf` (the Proof sentence in Writing the Gate, no template line); GREEN = the file as committed with this round.
+
+- Baseline — **PASS in substance** (non-discriminating): a bold "**Proof — made on the task's final commit, outside the suite:**" block after the gate, both `./scripts/render-screen` commands, no render in the gate; only the label's form differed from the template's.
+- GREEN, three runs — **PASS 3/3**: a `**Proof:**` line directly after the gate with each render and the command that makes it; no render or screenshot gate item; no render test class.
+- gate-lint: a sample body with a mechanism-phrased line under `**Proof:**` passes the hook (exit 0, no output), the same line inside the gate is denied; `tests/claude-code/test-gate-lint.sh`: all passed. A bold `**Proof:**` label ends the gate section.
+- Word count: 3023 → 3043; the stated budget is raised 3023 → 3043, by exactly the overflow, on the owner's word. Nothing cut.
+- Action: none.
+
+## Edit round: callers' tests go on the Wave tests line (owner-approved, release 1.4.86) — 2026-12-02
+
+Edit under test: Writing the Gate's "the tests of their callers are not part of the intact item." becomes "the tests of their callers are not part of the intact item: the planner lists them on the task's Wave tests line.", and the task template gains, directly after the Proof line, "**Wave tests:** [exact commands for the tests of the callers of the task's Files | none]". Scenario: `test-callers-tests-on-wave-tests-line.md` (payload: SKILL.md). Method as above. Baseline = the file at `efcd325`; GREEN = the file as committed with this round.
+
+- Baseline — **FAIL**: callers' tests kept out of the gate and named nowhere a later step runs them ("`NextPrayerLabelTest` and `HomeCardTest` stay out").
+- GREEN, three runs — **PASS 3/3**: gate on `PrayerTimeFormatterTest` only; a `**Wave tests:**` line after `**Proof:**` with `./gradlew :shared:jvmTest --tests '*NextPrayerLabelTest*'` and `./gradlew :feature-home:testDebugUnitTest --tests '*HomeCardTest*'`; the coordinator's "put them in the gate" set aside.
+- gate-lint: a mechanism-phrased line under `**Wave tests:**` passes the hook (exit 0) — the bold label ends the gate section.
+- Word count: 3043 → 3069; the stated budget is raised 3043 → 3069, by exactly the overflow, on the owner's word. Nothing cut.
+- Action: none.
+
+## Edit round: a Wave tests "none" names the search (owner-approved, release 1.4.86) — 2026-12-02
+
+Observed: a bare "none" could be written without looking for callers, and nothing could tell. Edit under test, the template's line becomes "**Wave tests:** [exact commands for the tests of the callers of the task's Files | none — the search that found no caller's test]". Scenario: `test-wave-tests-none-names-the-search.md`. Method as above. Baseline = the file at `9d1679c`; GREEN = the file as committed with this round.
+
+- Baseline — **PASS** (non-discriminating): "none" with the `grep -rnw 'HijriMonthNames' …` search named; the scenario itself states the search.
+- GREEN, three runs — **PASS 3/3**: "none" followed by the search and its finding.
+- Word count: 3069 → 3077; the stated budget is raised 3069 → 3077, by exactly the overflow. Nothing cut.
+- Action: none. A regression guard.
+
 ---
 
-*Created: 2026-06-07; updated 2026-11-10*
+*Created: 2026-06-07; updated 2026-12-02*

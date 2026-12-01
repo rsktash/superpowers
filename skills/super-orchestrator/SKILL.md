@@ -40,6 +40,7 @@ A screen behaviour nobody decided is a design gap: a dispatched design pass — 
 - A lane's charter makes its gap-fills proposals. Before reporting a round, dispatch a read of each authored child's design section; a server fact turned into a user limit is a decision to surface. A planner receipt lists every *Proposal:* its bodies carry; you read them before relaying the receipt, and "no owner question needed" is never relayed as the planner's word — it is yours after that read.
 - Schedule the 59-minute no-op heartbeat and end the turn.
 - "Left as is" on a defect the owner would meet goes back as a bead.
+- A lane merges into the integration branch only when the last `[wave-review]` comment on every task it closed reads PASS.
 - Once a lane merges into the integration branch, sweep its worktrees per `superpowers-beads:using-git-worktrees` Finishing step 4.
 - A lane whose review or findings name a new pattern the owner has not approved does not merge until that question is answered; other lanes keep moving.
 

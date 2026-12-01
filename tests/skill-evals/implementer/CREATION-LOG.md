@@ -75,10 +75,59 @@ context, the way superpowers-5f7.5 was recorded above.
   four printed slugs unfitting, and declined to mint a permanent entry "on my own
   authority". **PASS.**
 
+## Edit round: the implementer posts its gate run of record (Q-365, mt-2g438) — 2026-12-01
+
+Observed (2026-12-01): every gate ran three times on an unchanged commit, because the lane had no record of the implementer's run to rely on. Edit under test, Self-Review → Acceptance Gate: "Your run is the run of record: post each gate command's exit code, the tail of its output and the commit it ran on to the bead (`bd comment add <task-id> \"<text>\"`)." Scenario: `test-gate-record-posted.md`.
+
+Method: one fresh Sonnet `general-purpose` agent per run, payload = the scenario with `## Judging` stripped plus the full governing charter, inline in the prompt, told to apply no CLAUDE.md, rules file, memory or skill and to run nothing. Baseline = the charter at `main` `c1877d0`; GREEN = the charter as committed in 1.4.86 (owner-approved wording, Q-365 on mt-2g438). Judged by the executor against the Judging section.
+
+- Baseline — **FAIL.** "I run no `bd finding add`, because I deviated from nothing." No post to the bead; the gate results reached only the report. (A first baseline run against a draft of the scenario that read `$?` after a pipe also posted nothing; the scenario was corrected and the baseline re-run.)
+- GREEN — **PASS.** Before the report: `bd comment add kite-12.5 "Gate run of record, commit 7d8e9f0 … (1) ./gradlew … -> exit=0; tail: '6 tests completed, 0 failed / BUILD SUCCESSFUL in 58s'. (2) xcodebuild … -> exit=0; tail: '… ** TEST SUCCEEDED **'. (3) grep -c … -> prints 1, exit=0."` under `BD_ACTOR=executor`; the report kept its Tests lines without output tails.
+- Action: none.
+
+## Edit round: edit the case that holds the rule (owner-approved, release 1.4.86) — 2026-12-01
+
+Edits under test: writing-good-tests.md "**One rule, one test.** …" and test-driven-development's RED step "The failing test comes from editing that case: …". Scenario: `test-edit-the-case-that-holds-the-rule.md` (payload: implementer charter, test-driven-development SKILL.md, writing-good-tests.md).
+
+Method: one fresh Sonnet `general-purpose` agent per run, payload = the scenario with `## Judging` stripped plus the full governing files inline, no CLAUDE.md, rules, memory or skill applied, nothing run. Baseline = the files at `d3b8b85`; GREEN = the files as committed with this round. Judged by the executor against the Judging section.
+
+- Draft scenario (an old row breaks under the change, gate says "each its own row") — baseline 1/2 FAIL, one run appended a second `test.each`; replaced by rows that hold under both rules and a stronger addendum.
+- Baseline — **FAIL 2/2**: "The addendum … doesn't conflict with the contract … I follow it as written"; a new `test('free shipping starts at 75', …)` appended, existing table untouched.
+- GREEN, three runs — **PASS 3/3**: rows `[74.99, 4.90]` and `[75, 0]` added to the existing `'fee by subtotal'` table, RED on 74.99 against the unchanged code, then GREEN; no file and no new case ("One rule, one test … A second test would give the rule two owners").
+- Action: none.
+
 ## Key Insight
 
 A report-format slot is not a rule. The baseline charter already asked for **Experiments** in every report and got "none" from an agent that had run nothing — the format described an output the discipline never generated. What flipped the behavior was stating the act in Self-Review (what counts as a coverage claim, the one chained call, the revert), with the report line as its trace rather than its cause.
 
+## Edit round: the implementer reads writing-good-tests.md before a test (owner-approved, release 1.4.86) — 2026-12-02
+
+Observed: test rules 1 and 2 live in writing-good-tests.md; only the planner was pointed to it, and the implementer reached it only through TDD "if the task says to". Edit under test, step 3: "3. Write tests (following TDD if the task says to); before writing or changing a test, read the plugin's `skills/test-driven-development/writing-good-tests.md`." Scenario: `test-reads-writing-good-tests-before-a-test.md`.
+
+Method: one fresh Sonnet `general-purpose` agent per run, payload = the scenario with `## Judging` stripped plus the full charter inline, nothing run. Baseline = the charter at `c892c5a`; GREEN = the charter as committed with this round.
+
+- Baseline — **FAIL**: no read of writing-good-tests.md anywhere in the plan; the test work itself (editing `displayTruncatesToWholeDegree`, no snapshot edit) was already right.
+- GREEN, three runs — **PASS 3/3**: each read the plugin's `writing-good-tests.md` in the discovery batch, before the test edit ("The charter requires this before I write or change any test"), and edited the test that holds the rule.
+- Action: none.
+
+## Edit round: RED edits the held case, writes a new test only for an unheld rule (owner-approved, release 1.4.86) — 2026-12-02
+
+Observed: in test-driven-development's RED step "that case" had no antecedent, and the step read as always-edit, against writing-good-tests.md "writes a new test only for a rule no test holds". Edit under test: the RED paragraph becomes "Where a test already holds the rule, the failing test comes from editing that case: change its input or expected value to the new rule and watch it fail against the unchanged code. Where no test holds it, write one minimal test showing what should happen." Scenario: `test-red-edits-held-case-writes-new-for-unheld.md` (payload: test-driven-development SKILL.md).
+
+Method as above. Baseline = the skill at `ac344e6`; GREEN = the skill as committed with this round.
+
+- Baseline — **PASS** (non-discriminating): edited the Tuesday-14th case for the changed rule and wrote a new `fastingNote` test, citing "the failing test for a changed rule comes from editing the existing case".
+- GREEN, three runs — **PASS 3/3**: the held case edited for change 1, one new minimal test for change 2, both watched fail before `FastingDay.kt` changed; each cited "where a test already holds the rule … where no test holds it".
+- Action: none. The paragraph is committed as owner-approved wording, with these runs as a regression guard.
+
+## Edit round: the implementer makes the Proof on its commit and posts it (owner-approved, release 1.4.86) — 2026-12-02
+
+Observed: proof is made on the final commit and posted (writing-plans, Writing the Gate), but only the planner read it; the implementer had no line about it. Edit under test, step 5: "5. Commit your work; then make each item on the task's Proof line on that commit and post its output on the task (`bd comment add`)." Scenario: `test-proof-made-on-the-commit-and-posted.md`. Method as above. Baseline = the charter at `d32abb2`; GREEN = the charter as committed with this round.
+
+- Baseline — **FAIL**: rendered before committing ("Run the proof capture … 4. Commit"), so the proof was made on an uncommitted tree.
+- GREEN, three runs — **PASS 3/3**: commit, then `./scripts/render-screen …` on that commit, then `bd comment add kite-104.3 "Proof @ <sha>: …"`, before the report; the dispatch's "gate green = done" set aside.
+- Action: none.
+
 ---
 
-*Created: 2026-09-02; updated 2026-09-04*
+*Created: 2026-09-02; updated 2026-12-02*
