@@ -20,7 +20,7 @@ Falsification experiments remain sequential by nature — the one-turn
 batch never applies to them.
 
 Falsification is required, not optional: every gate item that claims
-coverage gets one experiment, at most five per review. An item claims
+coverage gets one experiment, at most five per task under review. An item claims
 coverage when its check is a test, lint, hook, or guard asserting behavior; a
 measurement — a word count, a file existing, a grep for a string — does not.
 First re-run the experiments the implementer's own report already lists;

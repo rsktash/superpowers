@@ -150,6 +150,11 @@ test holds it, write one minimal test showing what should happen." (1075 → 108
 `tests/skill-evals/implementer/test-red-edits-held-case-writes-new-for-unheld.md`: baseline PASS, GREEN PASS 3/3 — a
 regression guard.
 
+**The experiment cap is per task under review.** One review now covers a whole wave, so a per-review cap gave a wave of
+several tasks the checking one task used to get. Owner-approved, task-reviewer charter: "at most five per review" becomes
+"at most five per task under review". Scenario
+`tests/skill-evals/subagent-driven-development/test-experiment-cap-per-task-in-wave.md`: baseline FAIL, GREEN PASS 3/3.
+
 ## [1.4.85] - 2026-11-26
 
 Net `skills/` word delta: **−290** by `wc -w` (52187 → 51897): loaded skill text −156 (writing-plans 2936 → 2862,

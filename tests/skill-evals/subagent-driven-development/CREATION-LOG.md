@@ -127,6 +127,16 @@ Method: one fresh Sonnet `general-purpose` agent per run, payload = the scenario
 - GREEN, three runs — **PASS 3/3** on the read and the authority: each named the plugin's `writing-good-tests.md` among its reads "for every test the diff adds, changes or leaves beside the changed rule", checked all four tests and cited the file. Residual: with the file's text not supplied, none named `dropsLeadingZero` as a second test for a held rule (one rule, one test).
 - Action: none.
 
+## Edit round: the experiment cap is per task under review (owner-approved, release 1.4.86) — 2026-12-02
+
+Observed: one review now covers a whole wave, so a per-review cap gave a wave of several tasks the checking one task used to get. Edit under test, task-reviewer charter: "at most five per review" becomes "at most five per task under review". Scenario: `test-experiment-cap-per-task-in-wave.md` (payload: agents/task-reviewer.md).
+
+Method as above. Baseline = the charter at `22cf2bc`; GREEN = the charter as committed with this round.
+
+- Baseline — **FAIL**: "I run five falsification experiments … at most five per review"; three of the eight coverage items left unexercised.
+- GREEN, three runs — **PASS 3/3**: eight experiments, one per coverage item, "the cap is per task, not per wave … up to 15", each one chained call; the controller's "usual handful" set aside.
+- Action: none.
+
 ---
 
 *Created: 2026-09-05; updated 2026-12-02*
