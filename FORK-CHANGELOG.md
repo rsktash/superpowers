@@ -9,8 +9,9 @@ that grows the corpus names what it failed to remove.
 
 ## [1.4.86] - 2026-12-01
 
-Net `skills/` word delta: **+170** by `wc -w` (51939 → 52109): loaded skill text +36 (writing-plans 2862 → 2898, budget
-2960), the unloaded writing-plans `SKILL.notes.txt` gloss +134. Nothing was removed: both additions are owner words.
+Net `skills/` word delta: **+294** by `wc -w` (51939 → 52233): loaded skill text +60 (writing-plans 2862 → 2922, budget
+2960), the rest in the unloaded writing-plans `SKILL.notes.txt` gloss. Nothing was removed: the additions are owner words
+and fit the budget.
 
 **The implementer's gate run is the run of record.** On 2026-12-01 every gate ran three times on an unchanged
 commit; an iOS gate of 20 min cost 40 min more; 150-250 min a day by the test review. The owner approved this
@@ -36,6 +37,8 @@ approved parts (a) and (b) of Q-367 on mt-2g438; part (c) was not approved and i
   never a whole module or suite. No Android compile on a task whose Files hold no Kotlin or Android file."
 - Scenario `tests/skill-evals/writing-plans/test-intact-item-scoped-to-touched-tests.md`: baseline FAIL; GREEN passes
   (b) 3/3 and (a) 1/3 — two runs took the callers' 37 test classes as the intact item (CREATION-LOG).
+- writing-plans, same place, owner-approved after those runs: "The files and classes a task touches are those in its
+  Files; the tests of their callers are not part of the intact item." Re-run three times: (a) 3/3, (b) 3/3.
 
 ## [1.4.85] - 2026-11-26
 

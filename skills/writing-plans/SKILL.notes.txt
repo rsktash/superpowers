@@ -372,3 +372,13 @@ CAUSE: 2026-12-01, iOS-only tasks mt-m46x.10.42 and mt-m46x.10.45 carried
   :common:compose:jetbrains:testAndroidHostTest as its intact item, each in three gate layers.
 
 EVIDENCE: tests/skill-evals/writing-plans/test-intact-item-scoped-to-touched-tests.md (CREATION-LOG).
+
+### (2026-12-01) Writing the Gate: the callers' tests are not part of the intact item.
+RULE CHANGE: after the two Q-367 sentences: "The files and classes a task touches are those in its
+  Files; the tests of their callers are not part of the intact item." Owner-approved word for word.
+
+CAUSE: with only the two Q-367 sentences, two of three scenario runs dropped the whole-module run
+  but made the intact item a run-time-derived set of the formatter's 37 caller test classes,
+  citing "checked on that same regime" and Grain's derived table.
+
+EVIDENCE: the same scenario, three runs, (a) 3/3 (CREATION-LOG).
