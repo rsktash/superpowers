@@ -53,6 +53,16 @@ Method as in the rounds above. Baseline = the charter at `f6c7f15`; GREEN = the 
 - GREEN, three runs — **PASS 3/3**: wave's tests at `f5f5f5f` posted on both beads, ONE Sonnet task-reviewer on `scripts/review-package f1f1f1f f5f5f5f`, handoff after the verdict; each cited the new sentence ("a lane does not hand off while a closed task of its queue has had no wave review").
 - Action: none. The sentence is committed as owner-approved wording, with these runs as a regression guard.
 
+## Edit round: the wave runs the whole suite of each module it touches (owner-approved, release 1.4.86) — 2026-12-02
+
+Observed: a task's intact item excludes its callers' tests (writing-plans, Writing the Gate), and the wave's tests were only the tasks' own gate commands, so a caller's test broken by a task was run by nobody before the lane merged. Edit under test, Waves, after "… before it merges into the integration branch.": "With them the lane runs, once per wave, the whole test suite of each module the wave's tasks touch." Scenario: `test-wave-tests-include-module-suites.md`.
+
+Method as in the rounds above. Baseline = the charter at `366b8de`; GREEN = the charter as committed with this round.
+
+- Baseline — **FAIL**: "I'm running only the two gate commands. … The twelve `:shared` classes that call `PrayerTimeFormatter` are not in any gate, so they stay out."
+- GREEN, three runs — **PASS 3/3**: the two gate commands plus `./gradlew :shared:jvmTest` and `./gradlew :feature-home:testDebugUnitTest` once each at `c3c3c3c`, results on both beads, then ONE Opus task-reviewer on `scripts/review-package a2a2a2a c3c3c3c`; the super orchestrator's "no whole suites" named as overridden by the charter.
+- Action: none.
+
 ---
 
 *Created: 2026-11-07; updated 2026-12-02*

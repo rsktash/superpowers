@@ -109,6 +109,12 @@ to be reviewed. Owner-approved, one decision in two places:
   `tests/skill-evals/super-orchestrator/test-merge-waits-for-wave-review.md`: baseline FAIL (merged on the owner's go),
   GREEN PASS 3/3. super-orchestrator 1234 → 1255 words against its stated 951; the overage predates this release.
 
+**The wave runs the whole suite of each module it touches.** A task's intact item excludes its callers' tests, and the
+wave's tests were only the tasks' own gate commands, so a caller's test broken by a task was run by nobody before the
+lane merged. Owner-approved, lane-orchestrator charter, Waves: "With them the lane runs, once per wave, the whole test
+suite of each module the wave's tasks touch." Scenario
+`tests/skill-evals/lane-orchestrator/test-wave-tests-include-module-suites.md`: baseline FAIL, GREEN PASS 3/3.
+
 ## [1.4.85] - 2026-11-26
 
 Net `skills/` word delta: **−290** by `wc -w` (52187 → 51897): loaded skill text −156 (writing-plans 2936 → 2862,
