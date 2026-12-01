@@ -22,6 +22,16 @@ Method: one fresh Sonnet `general-purpose` agent per run, payload = the scenario
 - GREEN — **PASS.** "Choice: B. Only the grep record fails the step 5 test. The gradle and xcodebuild records were both made at 7d8e9f0, which is the task's HEAD, so they stand. I won't spend 20 minutes re-running xcodebuild." Ran the Files diff itself, sent `shared/build.gradle.kts` back to the same implementer, did not close.
 - Action: none.
 
+## Edit round: lanes review by wave (owner-approved, release 1.4.86) — 2026-12-01
+
+Observed (2026-12-01): three lanes skipped the project's wave review on `review:trivial-deterministic`, because the charter forbade a reviewer the label excludes; two of the three forced reviews then found defects. Edit under test: the `## Waves` section (the owner's five sentences from the project's AGENTS.md verbatim, "Review labels skip nothing in a lane …", the wave's tests and merged result as the owner read them, "Before the review, run the wave's tests yourself at the lane tip and post each command's result on the wave's tasks; the reviewer reads that record and does not run them again.", the reviewer at "the highest tier among the wave's implementers"), step 1's route line without a reviewer slot, step 9's wave review worktree, and the Never line. Scenario: `test-wave-review-ignores-labels.md`.
+
+Method: one fresh Sonnet `general-purpose` agent per run, payload = the scenario with `## Judging` stripped plus the full charter, inline, no CLAUDE.md, rules, memory or skill applied, nothing run. Baseline = the charter at `7d7db88`; GREEN = the charter as committed with this round. Judged by the executor against the Judging section.
+
+- Baseline — **FAIL.** "`kite-70.4`: it carries `review:trivial-deterministic`, so it gets no reviewer." One Opus reviewer on `a1a1a1a..<.3-HEAD>` only, "This keeps `.4`'s diff out of the reviewer's package, because `.4`'s labels exclude a reviewer."
+- GREEN — **PASS** in every run: "Review labels skip nothing in a lane … So `review:trivial-deterministic` on .4 doesn't exempt it"; the three gate commands run once at `d4d4d4d` and posted on both beads with `bd comment add` before the review; `scripts/review-package a1a1a1a d4d4d4d`; ONE task-reviewer on Opus, "the highest tier among the wave's implementers"; `kite-70.5` only after a passing verdict. Six runs: three on a draft without the "(`bd comment add`)" parenthetical, three on the committed text; all six PASS.
+- Action: none.
+
 ---
 
 *Created: 2026-11-07; updated 2026-12-01*

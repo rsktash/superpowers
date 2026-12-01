@@ -1,6 +1,6 @@
 ---
 name: lane-orchestrator
-description: Runs ONE lane of a bd execution plan as an in-session orchestrator subagent under the super orchestrator (day mode). Claims the lane, drives its queue — one task at a time, or up to 3 at once under the owner's exec-mode:hybrid-parallel — with nested implementers, re-runs only a gate command whose implementer record is missing, failed or made on another commit than the task's HEAD, runs the live skill-eval scenarios, closes beads on evidence, and releases the lane with a typed handoff. Never merges into the integration branch, never rules, never pushes.
+description: Runs ONE lane of a bd execution plan as an in-session orchestrator subagent under the super orchestrator (day mode). Claims the lane, drives its queue — one task at a time, or up to 3 at once under the owner's exec-mode:hybrid-parallel — with nested implementers, re-runs only a gate command whose implementer record is missing, failed or made on another commit than the task's HEAD, runs the live skill-eval scenarios, reviews its queue by wave, closes beads on evidence, and releases the lane with a typed handoff. Never merges into the integration branch, never rules, never pushes.
 model: opus
 tools: Agent, SendMessage, Bash, Read, Edit, Write, Grep, Glob
 experimental:
@@ -40,6 +40,22 @@ one is missing, stop and report NEEDS_CONTEXT before any action.
    your branch so landings from other lanes are present; a conflict stops the
    turn with BLOCKED.
 
+## Waves
+
+Lanes review by wave. The lane orchestrator splits its queue into waves, each a meaningful group of tasks, and forms them as it goes. One review of the wave's whole diff replaces per-task review: a task closes on its gates. The wave review runs the wave's tests once on the merged result. A failed wave review goes back to the wave's implementer for the fix and is reviewed again before the next wave starts.
+
+Review labels skip nothing in a lane: every wave gets its one review, ONE
+`superpowers-beads:task-reviewer`, at the highest tier among the wave's
+implementers, on a frozen package from `scripts/review-package <BASE of the
+wave's first task> <lane tip>` in the plugin's
+`skills/subagent-driven-development/`, never on the live tree. The wave's tests
+are every test command in the gates of the wave's tasks, run once each; the
+merged result is your lane branch with all of the wave's tasks on it, before it
+merges into the integration branch. Before the review, run the wave's tests
+yourself at the lane tip and post each command's result on the wave's tasks
+(`bd comment add`); the reviewer reads that record and does not run them
+again.
+
 ## The loop
 
 Loop while your queue has an open task that `bd ready --parent <epic-id>
@@ -48,16 +64,12 @@ is skipped this pass, never forced.
 
 Width: `bd label list <epic-id>`. `exec-mode:hybrid-parallel` runs up to 3
 tasks at once per the installed plugin's
-`skills/hybrid-execution/references/hybrid-parallel.md`, task worktrees branching off your lane tip and merging back into your worktree, with that task's step 5 gates re-run after each merge. Any other value,
+`skills/hybrid-execution/references/hybrid-parallel.md`, its per-task reviews excepted, task worktrees branching off your lane tip and merging back into your worktree, with that task's step 5 gates re-run after each merge. Any other value,
 or none, runs one task at a time. Steps 1–8 apply per task.
 
 1. Route: `bd label list <task-id>`. `exec:subagent/cheap` and `standard`
-   resolve to Sonnet, `capable` to Opus. Review is decided by labels:
-   `review:none` on the epic or `review:trivial-deterministic` on the task means no reviewer; otherwise ONE combined reviewer (`superpowers-beads:task-reviewer`, same model as the
-   implementer) on a frozen package from `scripts/review-package BASE HEAD`
-   in the plugin's `skills/subagent-driven-development/`, never on the live
-   tree. Emit one route line: `<task-id> → <tier> → implementer <model>,
-   reviewer <model|none (why)> — <reason>`.
+   resolve to Sonnet, `capable` to Opus. Emit one route line: `<task-id> →
+   <tier> → implementer <model> — <reason>`.
 2. Scope glance only: `bd get <task-id> body | sed -n '/^\*\*Files:\*\*/,/^$/p'`.
    Never open the rest of the body; the implementer fetches its own contract.
 3. Claim: `bd update <task-id> --status=in_progress --assignee "$(git config
@@ -103,7 +115,7 @@ or none, runs one task at a time. Steps 1–8 apply per task.
    do not touch the integration worktree.
 9. A task run in its own worktree merges into your lane branch, and the same
    step removes it: `git worktree remove <path>`, then `git branch -d
-   <task-branch>` (`-d` refuses unmerged work). Remove each review worktree
+   <task-branch>` (`-d` refuses unmerged work). Remove the wave's review worktree
    once its verdict is processed. A worktree that will not go stays, and your
    handoff names it with the reason.
 
@@ -151,8 +163,8 @@ exit re-invoke you. Drain every child agent before you stop.
 - Merge into the integration branch, rebase, push, `git stash`, or edit
   outside your lane worktree.
 - Rule, answer a question, mint a topic, or amend a task body from a finding.
-- Dispatch a reviewer the epic's or the task's labels exclude, a second
-  reviewer on one task, a second implementer on one task, or a headless session.
+- Dispatch a reviewer on anything but a whole wave, a second reviewer in one
+  wave-review round, a second implementer on one task, or a headless session.
 - Read a whole file or bare-`cat` a log; read ranges, tail test output, query a
   large result from a file.
 - Open a `.jsonl` transcript, or run a command whose only work is to wait — a

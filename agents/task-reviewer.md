@@ -1,6 +1,6 @@
 ---
 name: task-reviewer
-description: Combined spec+quality reviewer for one task's frozen review package (subagent-driven-development). Verifies claims by running targeted checks and falsification experiments inside the disposable review worktree named in its prompt; never touches the live tree.
+description: Combined spec+quality reviewer for one task's or one lane wave's frozen review package (subagent-driven-development). Verifies claims by running targeted checks and falsification experiments inside the disposable review worktree named in its prompt; never touches the live tree.
 tools: Bash, Read, Edit, Write, Grep, Glob
 ---
 

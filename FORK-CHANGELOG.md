@@ -44,6 +44,22 @@ approved parts (a) and (b) of Q-367 on mt-2g438; part (c) was not approved and i
   and Kotlin are one project's platforms. Scenario re-judged on platforms: baseline (pre-Q-367 text) FAIL on the intact
   item, platform part already held; new text three runs, intact item 3/3, platform 3/3.
 
+**Lanes review by wave.** On 2026-12-01 three lanes skipped the project's wave review on `review:trivial-deterministic`,
+because the charter forbade a reviewer the label excludes; two of the three forced reviews then found defects. The owner
+approved moving the wave review from the project's AGENTS.md into the lane charter.
+
+- lane-orchestrator charter: a `## Waves` section carries the owner's five sentences verbatim, then: review labels skip
+  nothing in a lane; ONE task-reviewer per wave, at the highest tier among the wave's implementers, on a package from
+  the wave's first BASE to the lane tip; the wave's tests are every test command in the wave's gates, run once each on
+  the lane branch with all the wave's tasks; the lane runs them before the review and posts each result on the wave's
+  tasks (`bd comment add`), and the reviewer reads that record. Step 1's route line loses its reviewer slot; the
+  hybrid-parallel reference applies without its per-task reviews; step 9 and the Never line speak of waves.
+- reviewer prompt: a wave review fetches each task's contract, reads the lane's record of the wave's tests and does not
+  run them again; its own targeted checks and falsification stay. task-reviewer description and `docs/CONTEXT.md`
+  name the wave; the super-orchestrator proportion scenario describes one reviewer per wave.
+- review:none and review:trivial-deterministic keep their meaning in subagent-driven-development and hybrid-execution.
+- Scenario `tests/skill-evals/lane-orchestrator/test-wave-review-ignores-labels.md`: baseline FAIL, GREEN PASS 6/6.
+
 ## [1.4.85] - 2026-11-26
 
 Net `skills/` word delta: **−290** by `wc -w` (52187 → 51897): loaded skill text −156 (writing-plans 2936 → 2862,
