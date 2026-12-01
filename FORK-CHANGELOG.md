@@ -9,7 +9,7 @@ that grows the corpus names what it failed to remove.
 
 ## [1.4.86] - 2026-12-01
 
-Net `skills/` word delta: **+294** by `wc -w` (51939 → 52233): loaded skill text +60 (writing-plans 2862 → 2922, budget
+Net `skills/` word delta: **+383** by `wc -w` (51939 → 52322): loaded skill text +59 (writing-plans 2862 → 2921, budget
 2960), the rest in the unloaded writing-plans `SKILL.notes.txt` gloss. Nothing was removed: the additions are owner words
 and fit the budget.
 
@@ -28,7 +28,7 @@ The wave review runs the wave's tests once on the merged result."
 - Scenarios `tests/skill-evals/lane-orchestrator/test-gate-record-reruns-only-stale.md` and
   `tests/skill-evals/implementer/test-gate-record-posted.md`: baseline FAIL, GREEN PASS for both (CREATION-LOGs).
 
-**The intact item runs only the task's tests; no Android compile without Kotlin or Android Files.** On 2026-12-01
+**The intact item runs only the task's tests; a gate builds only its Files' platforms.** On 2026-12-01
 iOS-only tasks mt-m46x.10.42 and mt-m46x.10.45 carried `./gradlew :android:compileDebugKotlin`, and mt-i4sc.38.5 ran
 every class of `:common:compose:jetbrains:testAndroidHostTest` as its intact item, each in three gate layers. The owner
 approved parts (a) and (b) of Q-367 on mt-2g438; part (c) was not approved and is not written.
@@ -39,6 +39,10 @@ approved parts (a) and (b) of Q-367 on mt-2g438; part (c) was not approved and i
   (b) 3/3 and (a) 1/3 — two runs took the callers' 37 test classes as the intact item (CREATION-LOG).
 - writing-plans, same place, owner-approved after those runs: "The files and classes a task touches are those in its
   Files; the tests of their callers are not part of the intact item." Re-run three times: (a) 3/3, (b) 3/3.
+- Owner-approved correction: "No Android compile on a task whose Files hold no Kotlin or Android file." is replaced by
+  "A task's gate builds or compiles only the platforms its Files belong to." The plugin runs on any project; Android
+  and Kotlin are one project's platforms. Scenario re-judged on platforms: baseline (pre-Q-367 text) FAIL on the intact
+  item, platform part already held; new text three runs, intact item 3/3, platform 3/3.
 
 ## [1.4.85] - 2026-11-26
 

@@ -360,7 +360,7 @@ CAUSE: a wave reviewer ran about ten index queries in parallel on a large TypeSc
 
 EVIDENCE: none run; pressure scenarios start a model and need the owner's separate OK.
 
-### (2026-12-01) Writing the Gate: the intact item is scoped to the task's tests; no Android compile without Kotlin or Android Files.
+### (2026-12-01) Writing the Gate: the intact item is scoped to the task's tests; a gate builds only its Files' platforms.
 RULE CHANGE: after "at least one item names what must stay intact, checked on that same regime",
   two sentences: "A task's intact item runs only the tests of the files and classes the task
   touches, never a whole module or suite. No Android compile on a task whose Files hold no Kotlin
@@ -382,3 +382,14 @@ CAUSE: with only the two Q-367 sentences, two of three scenario runs dropped the
   citing "checked on that same regime" and Grain's derived table.
 
 EVIDENCE: the same scenario, three runs, (a) 3/3 (CREATION-LOG).
+
+### (2026-12-01) Writing the Gate: the platform sentence names no platform.
+RULE CHANGE: "No Android compile on a task whose Files hold no Kotlin or Android file." is replaced
+  by "A task's gate builds or compiles only the platforms its Files belong to." Owner-approved
+  word for word.
+
+CAUSE: the plugin runs on any project; Android and Kotlin are one project's platforms.
+
+EVIDENCE: the same scenario, Judging re-stated on platforms; baseline (pre-Q-367 text) FAIL on the
+  intact item, platform part already held; new text three runs, intact item 3/3, platform 3/3
+  (CREATION-LOG).
