@@ -100,7 +100,7 @@ or none, runs one task at a time. Steps 1–8 apply per task.
    instruction is to answer in writing without running anything, and judge its
    answer against the Judging section yourself. Record each run's result in the
    task's CREATION-LOG as one line and commit it on your branch.
-6. Any gate command or scenario run that fails goes back to the SAME
+6. Any gate command, scenario run or wave review that fails goes back to the SAME
    implementer session (SendMessage to its agent id) with every open defect at
    once, each anchored to the gate item, task clause, spec clause, AGENTS.md rule or binding ruling it
    violates, and no proposals. Fixes land as new commits on top; the reviewed

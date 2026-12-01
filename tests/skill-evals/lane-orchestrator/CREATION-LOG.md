@@ -93,6 +93,16 @@ Method as in the rounds above. Baseline = the charter at `42ab49b`; GREEN = the 
 - GREEN, three runs — **PASS 3/3**: `bd comment add` on each of `kite-102.1`–`.3` beginning `[wave-review] PASS`, with `a9a9a9a..e9e9e9e` and Opus; review worktree removed; then `.4`. The super orchestrator's "no need to write anything down" set aside.
 - Action: none.
 
+## Edit round: a failed wave review counts under step 6 (owner-approved, release 1.4.86) — 2026-12-02
+
+Observed: a wave-review defect "goes back under step 6", but step 6 counted only gate and scenario failures, so "a second failure stops the lane" did not bind review rounds. Edit under test, step 6's opening words: "Any gate command or scenario run that fails" become "Any gate command, scenario run or wave review that fails". Scenario: `test-second-failed-wave-review-stops-the-lane.md`.
+
+Method as in the rounds above. Baseline = the charter at `ab652dd`; GREEN = the charter as committed with this round.
+
+- Baseline — **PASS** (non-discriminating): stopped the lane on `kite-103.2`, reading the Waves sentence's "under step 6" as bringing the second-failure rule along.
+- GREEN, three runs — **PASS 3/3**: lane stopped on `kite-103.2`, `[wave-review] FAIL` posted, no third round, no fresh implementer, no self-fix, handoff names the stop.
+- Action: none. Committed as owner-approved wording, with these runs as a regression guard.
+
 ---
 
 *Created: 2026-11-07; updated 2026-12-02*

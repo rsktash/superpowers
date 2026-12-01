@@ -184,6 +184,12 @@ Owner-approved, one decision:
 record", and no text said where a wave verdict is recorded. Owner-approved, lane-orchestrator charter, Waves: "When the review returns, post its verdict on every task of the wave as a comment that begins `[wave-review]`: PASS or FAIL, the reviewed range, the reviewer's tier."
 Scenario `tests/skill-evals/lane-orchestrator/test-wave-verdict-posted-on-every-task.md`: baseline FAIL, GREEN PASS 3/3.
 
+**A failed wave review counts under step 6.** A wave-review defect "goes back under step 6", but step 6 counted only
+gate and scenario failures, so "a second failure stops the lane" did not bind review rounds. Owner-approved,
+lane-orchestrator step 6 opens "Any gate command, scenario run or wave review that fails". Scenario
+`tests/skill-evals/lane-orchestrator/test-second-failed-wave-review-stops-the-lane.md`: baseline PASS, GREEN PASS 3/3 — a
+regression guard.
+
 ## [1.4.85] - 2026-11-26
 
 Net `skills/` word delta: **−290** by `wc -w` (52187 → 51897): loaded skill text −156 (writing-plans 2936 → 2862,
