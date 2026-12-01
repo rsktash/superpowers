@@ -92,7 +92,7 @@ or none, runs one task at a time. Steps 1–8 apply per task.
    command whose record is missing or failed or was made on another commit
    than the task's HEAD (`bd get <task-id> body | sed -n '/^\*\*Acceptance Gate/,/^$/p'`
    is the sanctioned read of the commands), and still confirm yourself that
-   `git diff --name-only BASE HEAD` stays inside the Files list. Then run
+   `git diff --name-only BASE HEAD` stays inside the Files list. A task whose Proof line (`bd get <task-id> body | sed -n '/^\*\*Proof:\*\*/p'`) names an item with no output posted on the task's HEAD is not done. Then run
    every skill-eval scenario the task created or changed: for each, build a
    payload of the scenario file with its `## Judging`
    section stripped plus the full landed skill text, dispatch one fresh

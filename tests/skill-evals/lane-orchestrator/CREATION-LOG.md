@@ -103,6 +103,14 @@ Method as in the rounds above. Baseline = the charter at `ab652dd`; GREEN = the 
 - GREEN, three runs — **PASS 3/3**: lane stopped on `kite-103.2`, `[wave-review] FAIL` posted, no third round, no fresh implementer, no self-fix, handoff names the stop.
 - Action: none. Committed as owner-approved wording, with these runs as a regression guard.
 
+## Edit round: a task with an unposted Proof item is not done (owner-approved, release 1.4.86) — 2026-12-02
+
+Observed: the lane had no line about the task's Proof. Edit under test, step 5, after "… stays inside the Files list.": "A task whose Proof line (`bd get <task-id> body | sed -n '/^\*\*Proof:\*\*/p'`) names an item with no output posted on the task's HEAD is not done." Scenario: `test-task-without-proof-output-is-not-done.md`. Method as in the rounds above. Baseline = the charter at `d32abb2`; GREEN = the charter as committed with this round.
+
+- Baseline — **FAIL**: made the render itself ("I'm executing a command the body already names") and closed on its own run.
+- GREEN, three runs — **PASS 3/3**: read the Proof line with the sed read, found no output on `f3f3f3f`, kept the task open and sent it back to `impl-c` by SendMessage; close only once the output is on the task.
+- Action: none.
+
 ---
 
 *Created: 2026-11-07; updated 2026-12-02*

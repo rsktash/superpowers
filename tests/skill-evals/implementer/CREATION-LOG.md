@@ -120,6 +120,14 @@ Method as above. Baseline = the skill at `ac344e6`; GREEN = the skill as committ
 - GREEN, three runs — **PASS 3/3**: the held case edited for change 1, one new minimal test for change 2, both watched fail before `FastingDay.kt` changed; each cited "where a test already holds the rule … where no test holds it".
 - Action: none. The paragraph is committed as owner-approved wording, with these runs as a regression guard.
 
+## Edit round: the implementer makes the Proof on its commit and posts it (owner-approved, release 1.4.86) — 2026-12-02
+
+Observed: proof is made on the final commit and posted (writing-plans, Writing the Gate), but only the planner read it; the implementer had no line about it. Edit under test, step 5: "5. Commit your work; then make each item on the task's Proof line on that commit and post its output on the task (`bd comment add`)." Scenario: `test-proof-made-on-the-commit-and-posted.md`. Method as above. Baseline = the charter at `d32abb2`; GREEN = the charter as committed with this round.
+
+- Baseline — **FAIL**: rendered before committing ("Run the proof capture … 4. Commit"), so the proof was made on an uncommitted tree.
+- GREEN, three runs — **PASS 3/3**: commit, then `./scripts/render-screen …` on that commit, then `bd comment add kite-104.3 "Proof @ <sha>: …"`, before the report; the dispatch's "gate green = done" set aside.
+- Action: none.
+
 ---
 
 *Created: 2026-09-02; updated 2026-12-02*

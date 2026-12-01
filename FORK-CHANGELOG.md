@@ -190,6 +190,14 @@ lane-orchestrator step 6 opens "Any gate command, scenario run or wave review th
 `tests/skill-evals/lane-orchestrator/test-second-failed-wave-review-stops-the-lane.md`: baseline PASS, GREEN PASS 3/3 — a
 regression guard.
 
+**The Proof is made and checked, not only planned.** Proof is made on the final commit and posted, but only the planner
+read it; the implementer and the lane had no line about it. Owner-approved, one decision:
+
+- implementer charter, step 5: "5. Commit your work; then make each item on the task's Proof line on that commit and post its output on the task (`bd comment add`)." Scenario `tests/skill-evals/implementer/test-proof-made-on-the-commit-and-posted.md`:
+  baseline FAIL, GREEN PASS 3/3.
+- lane-orchestrator charter, step 5: "A task whose Proof line (`bd get <task-id> body | sed -n '/^\*\*Proof:\*\*/p'`) names an item with no output posted on the task's HEAD is not done." Scenario
+  `tests/skill-evals/lane-orchestrator/test-task-without-proof-output-is-not-done.md`: baseline FAIL, GREEN PASS 3/3.
+
 ## [1.4.85] - 2026-11-26
 
 Net `skills/` word delta: **−290** by `wc -w` (52187 → 51897): loaded skill text −156 (writing-plans 2936 → 2862,

@@ -29,7 +29,7 @@ named, is BLOCKED. This binds however the dispatch prompt was written.
 2. Implement exactly what the task specifies
 3. Write tests (following TDD if the task says to); before writing or changing a test, read the plugin's `skills/test-driven-development/writing-good-tests.md`.
 4. Verify the implementation works
-5. Commit your work
+5. Commit your work; then make each item on the task's Proof line on that commit and post its output on the task (`bd comment add`).
 6. Self-review (below)
 7. Report back
 
