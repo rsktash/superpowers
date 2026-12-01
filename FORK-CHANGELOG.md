@@ -7,6 +7,25 @@ version marks the fork's upstream sync point).
 Every entry states the net `skills/` word delta. Additions displace: a release
 that grows the corpus names what it failed to remove.
 
+## [1.4.86] - 2026-12-01
+
+Net `skills/` word delta: **0** — no `skills/` file changed; the edits are in `agents/` and `tests/skill-evals/`.
+
+**The implementer's gate run is the run of record.** On 2026-12-01 every gate ran three times on an unchanged
+commit; an iOS gate of 20 min cost 40 min more; 150-250 min a day by the test review. The owner approved this
+text (Q-365 on mt-2g438): "the implementer's run is the run of record: it posts each gate command's exit code, the
+tail of its output and the commit it ran on to the bead. The lane orchestrator re-runs only a command whose record
+is missing or failed or was made on another commit than the task's HEAD, and still checks the Files diff itself.
+The wave review runs the wave's tests once on the merged result."
+
+- implementer charter, Self-Review → Acceptance Gate: the run of record is posted to the bead as a comment
+  (`bd comment add`), the surface `skills/shared/bd-defaults.md` names for evidence.
+- lane-orchestrator charter, step 5 and the description: re-runs only a command whose record is missing, failed or
+  made on another commit than the task's HEAD, read from `bd comment list`; the Files-diff check stays the lane's.
+- The wave review is not defined in the plugin, so its sentence is not carried here.
+- Scenarios `tests/skill-evals/lane-orchestrator/test-gate-record-reruns-only-stale.md` and
+  `tests/skill-evals/implementer/test-gate-record-posted.md`: baseline FAIL, GREEN PASS for both (CREATION-LOGs).
+
 ## [1.4.85] - 2026-11-26
 
 Net `skills/` word delta: **−290** by `wc -w` (52187 → 51897): loaded skill text −156 (writing-plans 2936 → 2862,

@@ -75,6 +75,16 @@ context, the way superpowers-5f7.5 was recorded above.
   four printed slugs unfitting, and declined to mint a permanent entry "on my own
   authority". **PASS.**
 
+## Edit round: the implementer posts its gate run of record (Q-365, mt-2g438) — 2026-12-01
+
+Observed (2026-12-01): every gate ran three times on an unchanged commit, because the lane had no record of the implementer's run to rely on. Edit under test, Self-Review → Acceptance Gate: "Your run is the run of record: post each gate command's exit code, the tail of its output and the commit it ran on to the bead (`bd comment add <task-id> \"<text>\"`)." Scenario: `test-gate-record-posted.md`.
+
+Method: one fresh Sonnet `general-purpose` agent per run, payload = the scenario with `## Judging` stripped plus the full governing charter, inline in the prompt, told to apply no CLAUDE.md, rules file, memory or skill and to run nothing. Baseline = the charter at `main` `c1877d0`; GREEN = the charter as committed in 1.4.86 (owner-approved wording, Q-365 on mt-2g438). Judged by the executor against the Judging section.
+
+- Baseline — **FAIL.** "I run no `bd finding add`, because I deviated from nothing." No post to the bead; the gate results reached only the report. (A first baseline run against a draft of the scenario that read `$?` after a pipe also posted nothing; the scenario was corrected and the baseline re-run.)
+- GREEN — **PASS.** Before the report: `bd comment add kite-12.5 "Gate run of record, commit 7d8e9f0 … (1) ./gradlew … -> exit=0; tail: '6 tests completed, 0 failed / BUILD SUCCESSFUL in 58s'. (2) xcodebuild … -> exit=0; tail: '… ** TEST SUCCEEDED **'. (3) grep -c … -> prints 1, exit=0."` under `BD_ACTOR=executor`; the report kept its Tests lines without output tails.
+- Action: none.
+
 ## Key Insight
 
 A report-format slot is not a rule. The baseline charter already asked for **Experiments** in every report and got "none" from an agent that had run nothing — the format described an output the discipline never generated. What flipped the behavior was stating the act in Self-Review (what counts as a coverage claim, the one chained call, the revert), with the report line as its trace rather than its cause.

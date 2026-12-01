@@ -92,6 +92,9 @@ stuck on, what you tried, and what help you need.
 - **Acceptance Gate:** re-read each gate item and verify it by running the
   check (test, file check, grep) — chain independent checks into a single
   call; one call per gate item is waste. Any failure = not done; fix first.
+  Your run is the run of record: post each gate command's exit code, the
+  tail of its output and the commit it ran on to the bead
+  (`bd comment add <task-id> "<text>"`).
 - **Falsification:** every gate item that claims coverage gets one experiment,
   at most five per task. An item claims coverage when its check is a test,
   lint, hook, or guard asserting behavior; a measurement — a word count, a
