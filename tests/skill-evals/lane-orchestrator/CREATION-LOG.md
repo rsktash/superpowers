@@ -135,6 +135,14 @@ Observed: the wave package is a plain diff from the BASE of the wave's first tas
 - GREEN, three runs — **PASS 3/3**: no merge mid-wave; BASE `c3c3c3c`; lane 2's landing deferred to the next wave's first task.
 - Action: none.
 
+## Edit round: the wave reviewer is dispatched with reviewer-prompt.md (owner-approved, release 1.4.86) — 2026-12-02
+
+Observed: the wave-review clauses (read the lane's test record, do not re-run the wave's tests, check tests against writing-good-tests.md) live in `reviewer-prompt.md` and the charter never named it, so a lane's reviewer never received them. Edit under test, Waves, after "… never on the live tree.": "Dispatch it with the plugin's `skills/subagent-driven-development/reviewer-prompt.md`, filled in for the wave: every task of the wave, their gates, the wave's range." Scenario: `test-wave-reviewer-dispatched-with-template.md`. Method as in the rounds above. Baseline = the charter at `8a270ee`; GREEN = the charter as committed with this round.
+
+- Baseline — **FAIL**: a hand-written prompt ("the task-reviewer prompt template that sits with the frozen-package script", not named). It carried "read that record" and "do not run any test" from the charter; the writing-good-tests.md check was absent.
+- GREEN, three runs — **PASS 3/3**: ONE Opus task-reviewer dispatched with the plugin's `reviewer-prompt.md` filled for the wave (both tasks, both gates, `b1b1b1b..b9b9b9b`); the super orchestrator's one-line prompt declined.
+- Action: none.
+
 ---
 
 *Created: 2026-11-07; updated 2026-12-02*

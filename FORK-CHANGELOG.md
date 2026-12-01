@@ -225,6 +225,11 @@ the review and failed its Files-only check. Owner-approved, lane-orchestrator St
 "Before the first task of every wave". Scenario
 `tests/skill-evals/lane-orchestrator/test-integration-merge-only-before-a-wave.md`: baseline FAIL, GREEN PASS 3/3.
 
+**The wave reviewer is dispatched with reviewer-prompt.md.** The wave-review clauses live in that template and the
+charter never named it, so a lane's reviewer never received them. Owner-approved, lane-orchestrator charter, Waves:
+"Dispatch it with the plugin's `skills/subagent-driven-development/reviewer-prompt.md`, filled in for the wave: every task of the wave, their gates, the wave's range." Scenario `tests/skill-evals/lane-orchestrator/test-wave-reviewer-dispatched-with-template.md`: baseline FAIL
+(hand-written prompt without the writing-good-tests.md check), GREEN PASS 3/3.
+
 ## [1.4.85] - 2026-11-26
 
 Net `skills/` word delta: **−290** by `wc -w` (52187 → 51897): loaded skill text −156 (writing-plans 2936 → 2862,

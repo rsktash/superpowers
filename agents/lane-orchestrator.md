@@ -48,7 +48,7 @@ Review labels skip nothing in a lane: every wave gets its one review, ONE
 `superpowers-beads:task-reviewer`, at the highest tier among the wave's
 implementers, on a frozen package from `scripts/review-package <BASE of the
 wave's first task> <lane tip>` in the plugin's
-`skills/subagent-driven-development/`, never on the live tree. The wave's tests
+`skills/subagent-driven-development/`, never on the live tree. Dispatch it with the plugin's `skills/subagent-driven-development/reviewer-prompt.md`, filled in for the wave: every task of the wave, their gates, the wave's range. The wave's tests
 are every test command in the gates and on the Wave tests lines of the wave's tasks, each distinct command run once; the
 merged result is your lane branch with all of the wave's tasks on it, before it
 merges into the integration branch. Read a task's Wave tests line with `bd get <task-id> body | sed -n '/^\*\*Wave tests:\*\*/,/^$/p'`. Before the review, run the wave's tests
