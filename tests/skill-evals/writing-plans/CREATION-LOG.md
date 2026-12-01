@@ -111,6 +111,16 @@ Method: one fresh Sonnet `general-purpose` agent per run, payload = the scenario
 - Word count: 2959 → 3023; the stated budget is raised 2960 → 3023, by exactly the overflow, on the owner's word that the budget does not stand in the way of this text. Nothing cut.
 - Action: none.
 
+## Edit round: the task template's Proof line (owner-approved, release 1.4.86) — 2026-12-02
+
+Edit under test: the task template gains, directly after the Acceptance Gate block, "**Proof:** [each thing that shows the task done but cannot fail later, with the command that makes it | none]". Scenario: `test-proof-line-in-task-body.md` (payload: SKILL.md). Method as above. Baseline = the file at `01246cf` (the Proof sentence in Writing the Gate, no template line); GREEN = the file as committed with this round.
+
+- Baseline — **PASS in substance** (non-discriminating): a bold "**Proof — made on the task's final commit, outside the suite:**" block after the gate, both `./scripts/render-screen` commands, no render in the gate; only the label's form differed from the template's.
+- GREEN, three runs — **PASS 3/3**: a `**Proof:**` line directly after the gate with each render and the command that makes it; no render or screenshot gate item; no render test class.
+- gate-lint: a sample body with a mechanism-phrased line under `**Proof:**` passes the hook (exit 0, no output), the same line inside the gate is denied; `tests/claude-code/test-gate-lint.sh`: all passed. A bold `**Proof:**` label ends the gate section.
+- Word count: 3023 → 3043; the stated budget is raised 3023 → 3043, by exactly the overflow, on the owner's word. Nothing cut.
+- Action: none.
+
 ---
 
 *Created: 2026-06-07; updated 2026-12-02*

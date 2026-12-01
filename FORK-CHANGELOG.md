@@ -9,7 +9,7 @@ that grows the corpus names what it failed to remove.
 
 ## [1.4.86] - 2026-12-01
 
-Net `skills/` word delta: **+886** by `wc -w` (51939 → 52825): writing-plans 2862 → 3023 (budget 2960 → 3023),
+Net `skills/` word delta: **+906** by `wc -w` (51939 → 52845): writing-plans 2862 → 3043 (budget 2960 → 3043),
 test-driven-development 1049 → 1087 (budget 1600), subagent-driven-development 2937 → 2942 (budget 3813),
 requesting-code-review 356 → 370 (budget 400), super-orchestrator 1234 → 1255 (budget 951, over before this release),
 writing-good-tests.md 1067 → 1167; the rest in the unloaded
@@ -160,6 +160,12 @@ several, and step 6 covered only gate and scenario failures. Owner-approved, lan
 first paragraph's five sentences: "A defect from a failed wave review goes back under step 6 to the implementer session
 of the task whose commit holds it; a defect that spans tasks goes to the implementer of the earliest of them." Scenario
 `tests/skill-evals/lane-orchestrator/test-wave-defect-goes-to-the-task-that-holds-it.md`: baseline FAIL, GREEN PASS 3/3.
+
+**The task template carries a Proof line.** Owner-approved, writing-plans task template, directly after the Acceptance
+Gate block: "**Proof:** [each thing that shows the task done but cannot fail later, with the command that makes it | none]". gate-lint ends the gate section at a bold label, so Proof items are never read as gate items
+(checked on a sample body). writing-plans 3023 → 3043; its stated budget is raised 3023 → 3043 by exactly the overflow.
+Scenario `tests/skill-evals/writing-plans/test-proof-line-in-task-body.md`: baseline PASS in substance (label form
+differed), GREEN PASS 3/3 — a regression guard.
 
 ## [1.4.85] - 2026-11-26
 

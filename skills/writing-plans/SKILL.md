@@ -6,7 +6,7 @@ model: opus
 disable-model-invocation: true
 ---
 
-# Writing Plans — budget 3023 words
+# Writing Plans — budget 3043 words
 
 ## Overview
 
@@ -105,6 +105,8 @@ All gate commands run together and report together in this turn — the verifica
 - [ ] [the same outcome on the regime that can fail it]
 - [ ] [what the change must leave intact]
 - [ ] Only Files modified, plus any test this change broke
+
+**Proof:** [each thing that shows the task done but cannot fail later, with the command that makes it | none]
 
 **Drift Detectors:**
 - DO NOT [specific thing a named sibling task handles]
