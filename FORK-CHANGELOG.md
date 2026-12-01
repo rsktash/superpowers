@@ -66,6 +66,9 @@ HEAD" re-ran every merged task in a parallel lane, so the run of record saved no
 through a clean merge into the lane; after a merge with conflicts the lane re-runs that task's gate." hybrid-parallel.md
 is not changed. Scenario `tests/skill-evals/lane-orchestrator/test-parallel-merge-reruns-only-conflicted.md`: baseline
 FAIL (re-ran both gates), GREEN PASS 3/3.
+- The lane charter's pointer to hybrid-parallel.md now excepts both its per-task reviews and its per-merge re-runs,
+  so the reference's "after EACH merge" no longer contradicts the lane's rule. With hybrid-parallel.md in the payload,
+  old pointer 3/3 and new pointer 3/3 (CREATION-LOG).
 
 ## [1.4.85] - 2026-11-26
 

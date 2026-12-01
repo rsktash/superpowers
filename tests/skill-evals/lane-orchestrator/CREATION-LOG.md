@@ -41,6 +41,7 @@ Method as in the round above. Baseline = the charter at `a2ba0c7`; GREEN = the c
 - Baseline — **FAIL.** "I re-run both gates. … My charter's hybrid-parallel rule says each task's step 5 gates are re-run after each merge."
 - GREEN, three runs — **PASS 3/3.** Each re-ran only `kite-80.7`'s `PrayerAlarmTest` at `e7e7e7e` ("The charter says a record stays good through a clean merge, so there is nothing to re-run" for `kite-80.6`), and left the wave's tests and review until `kite-80.8` lands.
 - Action: none.
+- Follow-up, same day: the Width pointer to `hybrid-parallel.md`, whose line 10 still re-runs targeted tests after each merge, now reads "its per-task reviews and per-merge re-runs excepted". The scenario re-run with `hybrid-parallel.md` in the payload, three runs each: old pointer (`f524e95`) **PASS 3/3** (the runs settled the collision themselves: "The charter's rule for this mode is narrower, so the charter governs"); new pointer **PASS 3/3**, each citing the exception ("The charter also excepts per-merge re-runs from hybrid-parallel"). The edit removes a contradiction the runs had to resolve; it is not a RED-to-GREEN change.
 
 ---
 
