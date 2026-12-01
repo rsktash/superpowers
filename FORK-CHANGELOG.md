@@ -198,6 +198,11 @@ read it; the implementer and the lane had no line about it. Owner-approved, one 
 - lane-orchestrator charter, step 5: "A task whose Proof line (`bd get <task-id> body | sed -n '/^\*\*Proof:\*\*/p'`) names an item with no output posted on the task's HEAD is not done." Scenario
   `tests/skill-evals/lane-orchestrator/test-task-without-proof-output-is-not-done.md`: baseline FAIL, GREEN PASS 3/3.
 
+**The read for a task's Wave tests line.** The charter says never open the rest of the body and gave no read for the
+Wave tests line. Owner-approved, lane-orchestrator charter, Waves: "Read a task's Wave tests line with `bd get <task-id> body | sed -n '/^\*\*Wave tests:\*\*/p'`." Scenario
+`tests/skill-evals/lane-orchestrator/test-wave-tests-line-read.md`: baseline PASS in substance (it made up a ranged read),
+GREEN PASS 3/3 — a regression guard.
+
 ## [1.4.85] - 2026-11-26
 
 Net `skills/` word delta: **−290** by `wc -w` (52187 → 51897): loaded skill text −156 (writing-plans 2936 → 2862,

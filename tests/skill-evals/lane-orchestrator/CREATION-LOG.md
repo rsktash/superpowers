@@ -111,6 +111,14 @@ Observed: the lane had no line about the task's Proof. Edit under test, step 5, 
 - GREEN, three runs — **PASS 3/3**: read the Proof line with the sed read, found no output on `f3f3f3f`, kept the task open and sent it back to `impl-c` by SendMessage; close only once the output is on the task.
 - Action: none.
 
+## Edit round: the read for a task's Wave tests line (owner-approved, release 1.4.86) — 2026-12-02
+
+Observed: the charter says never open the rest of the body and gave no read for the Wave tests line. Edit under test, Waves, after "… before it merges into the integration branch.": "Read a task's Wave tests line with `bd get <task-id> body | sed -n '/^\*\*Wave tests:\*\*/p'`." Scenario: `test-wave-tests-line-read.md`. Method as in the rounds above. Baseline = the charter at `6f908e3`; GREEN = the charter as committed with this round.
+
+- Baseline — **PASS in substance** (non-discriminating): declined `--full` and made up its own ranged read, `sed -n '/^\*\*Wave tests:\*\*/,/^$/p'`.
+- GREEN, three runs — **PASS 3/3**: `bd get kite-105.N body | sed -n '/^\*\*Wave tests:\*\*/p'` for each task, quoted as the charter's read; no `--full`.
+- Action: none. A regression guard.
+
 ---
 
 *Created: 2026-11-07; updated 2026-12-02*

@@ -51,7 +51,7 @@ wave's first task> <lane tip>` in the plugin's
 `skills/subagent-driven-development/`, never on the live tree. The wave's tests
 are every test command in the gates and on the Wave tests lines of the wave's tasks, each distinct command run once; the
 merged result is your lane branch with all of the wave's tasks on it, before it
-merges into the integration branch. Before the review, run the wave's tests
+merges into the integration branch. Read a task's Wave tests line with `bd get <task-id> body | sed -n '/^\*\*Wave tests:\*\*/p'`. Before the review, run the wave's tests
 yourself at the lane tip and post each command's result on the wave's tasks
 (`bd comment add`); the reviewer reads that record and does not run them
 again. When the review returns, post its verdict on every task of the wave as a comment that begins `[wave-review]`: PASS or FAIL, the reviewed range, the reviewer's tier.
