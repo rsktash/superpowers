@@ -6,7 +6,7 @@ model: opus
 disable-model-invocation: true
 ---
 
-# Writing Plans — budget 2960 words
+# Writing Plans — budget 3023 words
 
 ## Overview
 
@@ -132,7 +132,7 @@ symbol: reusedThing @ its/home.ts
 
 ## Writing the Gate
 
-Every gate item is an outcome you observe, machine-verifiable — "test_validate_jwt_expired passes", never "works correctly" — and falsifiable against under-doing: write it so under-coverage fails ("every variant has its own assertion"). Gates collectively exercise the regime the artifact exists to survive — the second page, the full buffer — never only the one-of-everything case; and at least one item names what must stay intact, checked on that same regime. A task's intact item runs only the tests of the files and classes the task touches, never a whole module or suite. A task's gate builds or compiles only the platforms its Files belong to. The files and classes a task touches are those in its Files; the tests of their callers are not part of the intact item. Mechanisms ("flag X is set", "Y is called") belong in steps, not gates. Visual work's gate names what the owner verifies against pixels. The planner names the searches the task's discovery batch runs and what each is expected to find.
+Every gate item is an outcome you observe, machine-verifiable — "test_validate_jwt_expired passes", never "works correctly" — and falsifiable against under-doing: write it so under-coverage fails ("every variant has its own assertion"). Gates collectively exercise the regime the artifact exists to survive — the second page, the full buffer — never only the one-of-everything case; and at least one item names what must stay intact, checked on that same regime. A task's intact item runs only the tests of the files and classes the task touches, never a whole module or suite. A task's gate builds or compiles only the platforms its Files belong to. The files and classes a task touches are those in its Files; the tests of their callers are not part of the intact item. Mechanisms ("flag X is set", "Y is called") belong in steps, not gates. What shows a task is done but cannot fail later — a render, a screenshot, a before-and-after comparison, a search of the source — is proof, not a test: it sits under the task's Proof heading, is made on the task's final commit, its output goes on the task as evidence, and whatever makes it lives outside what the suite runs. A comparison against a committed reference can fail later and is a test. The planner names the searches the task's discovery batch runs and what each is expected to find.
 
 **Grain.** A gate item names one behaviour, not one datum. Where a behaviour holds over N things of a kind, write ONE table-driven item whose table is derived at run time from the same source the code reads (a directory listing, a schema catalogue, an exported registry, a locale file) and whose expectation is the derived set plus its count — never a literal roster the next addition must extend, which is the change detector `writing-good-tests.md` bans. Where a command can observe the outcome, the gate item IS that command with its expected count; an assertion item is written only where no command can. A review finding is fixed on the case that already covers the behaviour, never by adding a round-specific case. Coarsening tasks coarsens their gates: a merged task's gate is the union of behaviours, not the concatenation of its sources' items. Read `writing-good-tests.md` before writing the Test line or any assertion item.
 

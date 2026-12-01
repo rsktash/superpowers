@@ -9,12 +9,12 @@ that grows the corpus names what it failed to remove.
 
 ## [1.4.86] - 2026-12-01
 
-Net `skills/` word delta: **+801** by `wc -w` (51939 → 52740): writing-plans 2862 → 2959 (budget 2960),
+Net `skills/` word delta: **+865** by `wc -w` (51939 → 52804): writing-plans 2862 → 3023 (budget 2960 → 3023),
 test-driven-development 1049 → 1075 (budget 1600), subagent-driven-development 2937 → 2942 (budget 3813),
 requesting-code-review 356 → 361 (budget 400), super-orchestrator 1234 → 1255 (budget 951, over before this release),
 writing-good-tests.md 1067 → 1167; the rest in the unloaded
-writing-plans `SKILL.notes.txt` gloss. Nothing was removed: the additions are owner words
-and fit the budget.
+writing-plans `SKILL.notes.txt` gloss. Nothing was removed: the additions are owner words; super-orchestrator was over its budget before
+this release, and writing-plans' budget was raised by its overflow on the owner's word.
 
 **The implementer's gate run is the run of record.** On 2026-12-01 every gate ran three times on an unchanged
 commit; an iOS gate of 20 min cost 40 min more; 150-250 min a day by the test review. The owner approved this
@@ -126,6 +126,16 @@ no pointer at all. Owner-approved, one decision:
   test the diff adds, changes or leaves beside a changed rule against it." (reviewer-prompt.md 1110 → 1131) Scenario
   `tests/skill-evals/subagent-driven-development/test-reviewer-checks-tests-against-writing-good-tests.md`: baseline
   FAIL, GREEN PASS 3/3.
+
+**A render is proof, not a test.** Renders and screenshots made as test classes cannot fail later, stay in the suite and
+cost time on every run. Owner-approved, writing-plans, Writing the Gate: "Visual work's gate names what the owner verifies
+against pixels." is replaced by "What shows a task is done but cannot fail later — a render, a screenshot, a
+before-and-after comparison, a search of the source — is proof, not a test: it sits under the task's Proof heading, is
+made on the task's final commit, its output goes on the task as evidence, and whatever makes it lives outside what the
+suite runs. A comparison against a committed reference can fail later and is a test." writing-plans 2959 → 3023; its
+stated budget is raised 2960 → 3023 by exactly the overflow (the owner: the budget does not stand in the way of this
+workflow text). The task template carries no Proof heading yet. Scenario
+`tests/skill-evals/writing-plans/test-render-is-proof-not-a-test.md`: baseline FAIL, GREEN PASS 3/3.
 
 ## [1.4.85] - 2026-11-26
 

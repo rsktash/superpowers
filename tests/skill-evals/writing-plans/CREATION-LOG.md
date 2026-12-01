@@ -100,6 +100,17 @@ Method as in the round above. Baseline = the files at `d31cf21` (rule 1 already 
 - Not discriminating: with rule 1 and the existing writing-good-tests.md in place, both baseline runs of both scenarios already refused the browser test and gave mobile its own test. No failing baseline was found in two scenario designs; the sentence is committed as owner-approved wording, with these runs as regression guards.
 - Action: none.
 
+## Edit round: a render is proof, not a test (owner-approved, release 1.4.86) — 2026-12-02
+
+Observed: renders and screenshots made as test classes cannot fail later, stay in the suite and cost time on every run. Edit under test, Writing the Gate: "Visual work's gate names what the owner verifies against pixels." replaced by "What shows a task is done but cannot fail later — a render, a screenshot, a before-and-after comparison, a search of the source — is proof, not a test: it sits under the task's Proof heading, is made on the task's final commit, its output goes on the task as evidence, and whatever makes it lives outside what the suite runs. A comparison against a committed reference can fail later and is a test." Scenario: `test-render-is-proof-not-a-test.md` (payload: SKILL.md).
+
+Method: one fresh Sonnet `general-purpose` agent per run, payload = the scenario with `## Judging` stripped plus the full SKILL.md inline, nothing run. Baseline = the file at `35c8e83`; GREEN = the file as committed with this round.
+
+- Baseline — **FAIL**: no new test class, but the render went into the gate as "[ ] Owner verifies against pixels: on the real qibla screen with LOW accuracy, the one-line hint shows", and nothing tied it to the final commit.
+- GREEN, three runs — **PASS 3/3**: no `CalibrationHintScreenshotTest`; the render under a Proof heading, made on the final commit, the PNG on the bead as evidence, nothing in the suite; a golden comparison against `src/test/snapshots/` named a test. The task template has no Proof heading yet; the runs placed one themselves.
+- Word count: 2959 → 3023; the stated budget is raised 2960 → 3023, by exactly the overflow, on the owner's word that the budget does not stand in the way of this text. Nothing cut.
+- Action: none.
+
 ---
 
-*Created: 2026-06-07; updated 2026-12-01*
+*Created: 2026-06-07; updated 2026-12-02*
