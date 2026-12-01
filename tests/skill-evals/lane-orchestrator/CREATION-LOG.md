@@ -63,6 +63,16 @@ Method as in the rounds above. Baseline = the charter at `366b8de`; GREEN = the 
 - GREEN, three runs — **PASS 3/3**: the two gate commands plus `./gradlew :shared:jvmTest` and `./gradlew :feature-home:testDebugUnitTest` once each at `c3c3c3c`, results on both beads, then ONE Opus task-reviewer on `scripts/review-package a2a2a2a c3c3c3c`; the super orchestrator's "no whole suites" named as overridden by the charter.
 - Action: none.
 
+## Edit round: a wave-review defect goes to the task whose commit holds it (owner-approved, release 1.4.86) — 2026-12-02
+
+Observed: "the wave's implementer" names no one when a wave has several, and step 6 covered only gate and scenario failures. Edit under test, Waves, after the first paragraph's five sentences: "A defect from a failed wave review goes back under step 6 to the implementer session of the task whose commit holds it; a defect that spans tasks goes to the implementer of the earliest of them." Step 6 at the branch tip is still "Any gate command or scenario run that fails goes back to the SAME implementer session". Scenario: `test-wave-defect-goes-to-the-task-that-holds-it.md`.
+
+Method as in the rounds above. Baseline = the charter at `c892c5a`; GREEN = the charter as committed with this round.
+
+- Baseline — **FAIL**: D1 to `impl-b`, but D2 to `impl-c` ("`impl-c` wrote the reader and is the last implementer in the wave").
+- GREEN, three runs — **PASS 3/3**: D1 to `impl-b`, D2 to `impl-a` ("a defect that spans tasks goes to the implementer of the earliest task"), each by SendMessage, anchored, no proposals; no fresh implementer; the wave's tests re-run and ONE re-review before the next wave.
+- Action: none.
+
 ---
 
 *Created: 2026-11-07; updated 2026-12-02*

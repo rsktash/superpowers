@@ -155,6 +155,12 @@ several tasks the checking one task used to get. Owner-approved, task-reviewer c
 "at most five per task under review". Scenario
 `tests/skill-evals/subagent-driven-development/test-experiment-cap-per-task-in-wave.md`: baseline FAIL, GREEN PASS 3/3.
 
+**A wave-review defect goes to the task whose commit holds it.** "The wave's implementer" names no one when a wave has
+several, and step 6 covered only gate and scenario failures. Owner-approved, lane-orchestrator charter, Waves, after the
+first paragraph's five sentences: "A defect from a failed wave review goes back under step 6 to the implementer session
+of the task whose commit holds it; a defect that spans tasks goes to the implementer of the earliest of them." Scenario
+`tests/skill-evals/lane-orchestrator/test-wave-defect-goes-to-the-task-that-holds-it.md`: baseline FAIL, GREEN PASS 3/3.
+
 ## [1.4.85] - 2026-11-26
 
 Net `skills/` word delta: **−290** by `wc -w` (52187 → 51897): loaded skill text −156 (writing-plans 2936 → 2862,

@@ -42,7 +42,7 @@ one is missing, stop and report NEEDS_CONTEXT before any action.
 
 ## Waves
 
-Lanes review by wave. The lane orchestrator splits its queue into waves, each a meaningful group of tasks, and forms them as it goes. One review of the wave's whole diff replaces per-task review: a task closes on its gates. The wave review runs the wave's tests once on the merged result. A failed wave review goes back to the wave's implementer for the fix and is reviewed again before the next wave starts.
+Lanes review by wave. The lane orchestrator splits its queue into waves, each a meaningful group of tasks, and forms them as it goes. One review of the wave's whole diff replaces per-task review: a task closes on its gates. The wave review runs the wave's tests once on the merged result. A failed wave review goes back to the wave's implementer for the fix and is reviewed again before the next wave starts. A defect from a failed wave review goes back under step 6 to the implementer session of the task whose commit holds it; a defect that spans tasks goes to the implementer of the earliest of them.
 
 Review labels skip nothing in a lane: every wave gets its one review, ONE
 `superpowers-beads:task-reviewer`, at the highest tier among the wave's
