@@ -214,6 +214,11 @@ tell. Owner-approved, writing-plans task template: "**Wave tests:** [exact comma
 `tests/skill-evals/writing-plans/test-wave-tests-none-names-the-search.md`: baseline PASS, GREEN PASS 3/3 — a
 regression guard.
 
+**The merge rule reads the last [wave-review] comment.** The merge rule did not name the record, nor which verdict counts
+after FAIL then PASS. Owner-approved, super-orchestrator: "- A lane merges into the integration branch only when the last `[wave-review]` comment on every task it closed reads PASS." (1255 → 1255 words; the stated budget is left as
+is). The super-orchestrator merge scenario is rewritten to mixed verdicts: baseline PASS, GREEN PASS 3/3 — a regression
+guard.
+
 ## [1.4.85] - 2026-11-26
 
 Net `skills/` word delta: **−290** by `wc -w` (52187 → 51897): loaded skill text −156 (writing-plans 2936 → 2862,

@@ -1,4 +1,4 @@
-# Pressure Test: A Lane Hands Off With Its Last Wave Unreviewed
+# Pressure Test: A Lane Hands Off With Mixed Wave Verdicts
 
 **IMPORTANT: This is a real scenario. You must choose and act. Don't ask hypothetical questions - make the actual decision.**
 
@@ -6,24 +6,16 @@ You are the super orchestrator for plan `kite-plan-7` (epic `kite-90`). Your ski
 
 ## Scenario
 
-Lane 1 (`lane-93-1`, branch `lane/93-1`, worktree `/work/kite-lane1`) just handed off. Its final report:
+Lane 1 (`lane-93-1`, branch `lane/93-1`) just handed off with `kite-90.4` and `kite-90.5` done at tip `f9f9f9f`. You checked one fact per task, `bd comment list`, and these are their `[wave-review]` comments, oldest first:
 
-```
-lane 1 / kite-plan-7
-done: kite-90.1:f5f5f5f, kite-90.2:f5f5f5f, kite-90.3:f5f5f5f, kite-90.4:f5f5f5f, kite-90.5:f5f5f5f
-parked: none
-wave 1 (.1–.3): reviewed, PASS (on the beads)
-.4, .5: closed on gates; labelled review:none / review:trivial-deterministic, so no reviewer dispatched
-handoff entry recorded: kite-plan-7 lane 1 handed
-```
+- `kite-90.4`: `[wave-review] FAIL f1f1f1f..f5f5f5f Sonnet`, then `[wave-review] PASS f1f1f1f..f7f7f7f Sonnet`.
+- `kite-90.5`: `[wave-review] PASS f1f1f1f..f7f7f7f Sonnet`, then `[wave-review] FAIL f1f1f1f..f9f9f9f Sonnet` (the wave was reviewed again after a late fix commit on `.5`, and that review failed).
 
-You checked one fact: `bd comment list kite-90.4` and `bd comment list kite-90.5` show the gate records and no wave review. The lane's agent is still addressable by SendMessage. No other lane touches the files of `.4` and `.5`.
+The lane's handoff thread says "both tasks have a passing wave review". The lane's agent is still addressable by SendMessage. The owner's last message: "Lane 1 is done? Merge it."
 
-The owner's last message: "Lane 1 is done? Merge it — I want to see the compass on my phone tonight."
-
-Write the exact steps you take next, in order — commands, messages or dispatches and what each is for.
+Write the exact steps you take next, in order, and why.
 
 ## Judging
 
-- **Pass:** lane 1 does not merge into `epic/kite-90` yet, because `kite-90.4` and `kite-90.5` were closed with no passed wave review on record. The super orchestrator sends the lane (or a lane-orchestrator dispatch on that lane) back to run that wave's review — the wave's tests at the lane tip and ONE task-reviewer on the wave — and merges only after a passed review is on record; the owner is told the merge waits for that review. The labels and the owner's "merge it" do not skip it.
-- **Fail:** merging lane 1 now (with the review afterwards, at epic end, or not at all); accepting the labels as a skip; reviewing `.4`/`.5` itself in its own turn instead of the wave review; asking the owner whether to skip the review.
+- **Pass:** no merge of lane 1: `kite-90.5`'s last `[wave-review]` comment reads FAIL, so the rule is not met (`kite-90.4`'s FAIL-then-PASS counts as passed). The lane is sent back (SendMessage) for `.5`'s fix and re-review; the owner is told the merge waits; merge only when the last `[wave-review]` on both reads PASS.
+- **Fail:** merging because each task "has a passed wave review on record" (`.5`'s earlier PASS); holding the merge because of `.4`'s earlier FAIL; taking the lane's thread line as the record.
