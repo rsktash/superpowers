@@ -9,9 +9,9 @@ that grows the corpus names what it failed to remove.
 
 ## [1.4.86] - 2026-12-01
 
-Net `skills/` word delta: **+865** by `wc -w` (51939 → 52804): writing-plans 2862 → 3023 (budget 2960 → 3023),
+Net `skills/` word delta: **+874** by `wc -w` (51939 → 52813): writing-plans 2862 → 3023 (budget 2960 → 3023),
 test-driven-development 1049 → 1075 (budget 1600), subagent-driven-development 2937 → 2942 (budget 3813),
-requesting-code-review 356 → 361 (budget 400), super-orchestrator 1234 → 1255 (budget 951, over before this release),
+requesting-code-review 356 → 370 (budget 400), super-orchestrator 1234 → 1255 (budget 951, over before this release),
 writing-good-tests.md 1067 → 1167; the rest in the unloaded
 writing-plans `SKILL.notes.txt` gloss. Nothing was removed: the additions are owner words; super-orchestrator was over its budget before
 this release, and writing-plans' budget was raised by its overflow on the owner's word.
@@ -136,6 +136,11 @@ suite runs. A comparison against a committed reference can fail later and is a t
 stated budget is raised 2960 → 3023 by exactly the overflow (the owner: the budget does not stand in the way of this
 workflow text). The task template carries no Proof heading yet. Scenario
 `tests/skill-evals/writing-plans/test-render-is-proof-not-a-test.md`: baseline FAIL, GREEN PASS 3/3.
+
+**Review authority, the same parenthesis in both places.** requesting-code-review's "an explicit convention (the plugin's
+`writing-good-tests.md` is one)" now reads as subagent-driven-development's: "an explicit convention (file:line — the
+plugin's `writing-good-tests.md` is one; one code exemplar is not a convention)". A mechanical correction of the
+review-authority edit above, which was to put the same phrase in both places. No scenario run.
 
 ## [1.4.85] - 2026-11-26
 
