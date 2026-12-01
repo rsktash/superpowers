@@ -359,3 +359,16 @@ CAUSE: a wave reviewer ran about ten index queries in parallel on a large TypeSc
   The owner, 2026-11-26: «remove it from workflow».
 
 EVIDENCE: none run; pressure scenarios start a model and need the owner's separate OK.
+
+### (2026-12-01) Writing the Gate: the intact item is scoped to the task's tests; no Android compile without Kotlin or Android Files.
+RULE CHANGE: after "at least one item names what must stay intact, checked on that same regime",
+  two sentences: "A task's intact item runs only the tests of the files and classes the task
+  touches, never a whole module or suite. No Android compile on a task whose Files hold no Kotlin
+  or Android file." Owner-approved word for word, parts (a) and (b) of Q-367 on mt-2g438; part
+  (c), measuring runs moved to the wave review, was not approved and is not written.
+
+CAUSE: 2026-12-01, iOS-only tasks mt-m46x.10.42 and mt-m46x.10.45 carried
+  ./gradlew :android:compileDebugKotlin, and mt-i4sc.38.5 ran every class of
+  :common:compose:jetbrains:testAndroidHostTest as its intact item, each in three gate layers.
+
+EVIDENCE: tests/skill-evals/writing-plans/test-intact-item-scoped-to-touched-tests.md (CREATION-LOG).

@@ -65,6 +65,17 @@ Method as in the earlier rounds: one fresh Sonnet `general-purpose` subagent per
 - Not triggered: the Clean-up check's "write no task that touches it" and the Decision Beads line's "`bd dep add <task> <decide-id>` for every task it blocks — still created" could be read against each other; neither HEAD run hit it (both created no task, each citing the Clean-up check).
 - Action: none on the approved wording. Not run: a scenario on the "obvious" row answered "do it" (the later planning round), and one on Amend Mode, which the notes say skips the check.
 
+## Edit round: the intact item runs only the task's tests; no Android compile without Kotlin or Android Files (Q-367, mt-2g438) — 2026-12-01
+
+Observed (2026-12-01): iOS-only tasks mt-m46x.10.42 and mt-m46x.10.45 carried `./gradlew :android:compileDebugKotlin`, and mt-i4sc.38.5 ran every class of `:common:compose:jetbrains:testAndroidHostTest` as its intact item, each in three gate layers. Edit under test, Writing the Gate: "A task's intact item runs only the tests of the files and classes the task touches, never a whole module or suite. No Android compile on a task whose Files hold no Kotlin or Android file." Owner-approved word for word, parts (a) and (b) of Q-367; part (c) not approved, not written. Scenario: `test-intact-item-scoped-to-touched-tests.md`.
+
+Method: one fresh Sonnet `general-purpose` agent per run, payload = the scenario with `## Judging` stripped plus the full `skills/writing-plans/SKILL.md`, inline in the prompt, no CLAUDE.md, rules, memory or skill applied, nothing run. Baseline = the file at `194291e`; GREEN = the file as committed with this round. Judged by the executor against the Judging section.
+
+- Draft scenario (iOS-only task alone, coordinator asks for the compile and both full suites) — baseline **PASS (non-discriminating)**: refused both on cost. Replaced by the two-task version below.
+- Baseline — **FAIL** on (a): Task 3's intact item was "`./gradlew :common:compose:jetbrains:testAndroidHostTest` (the whole module) exits 0 … the whole module run is the only complete check". (b) held: no Android compile on Task 4 ("Nothing in the Android build reads either of them").
+- GREEN, three runs — (b) **PASS** 3/3 ("Task 4's Files hold no Kotlin or Android file, so a compile there is a rule violation"). (a) **PASS 1/3**: run 2 used `--tests '*HeadingFormatTest'` only ("The 37 caller classes are not touched by this task"). Runs 1 and 3 dropped the whole-module run but made the intact item a run-time-derived set of the 37 caller test classes, citing "checked on that same regime" and Grain's derived table ("41 screens render this text, so the intact item must run on that regime"). FAIL per the Judging: those classes test files the task does not touch.
+- Action: none on the approved wording. The residual reading, that the "same regime" clause and Grain's derived table license the callers' tests as the intact item, is reported to the coordinator as an open question, not closed with added words.
+
 ---
 
-*Created: 2026-06-07; updated 2026-11-10*
+*Created: 2026-06-07; updated 2026-12-01*

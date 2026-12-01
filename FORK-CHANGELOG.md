@@ -9,7 +9,8 @@ that grows the corpus names what it failed to remove.
 
 ## [1.4.86] - 2026-12-01
 
-Net `skills/` word delta: **0** — no `skills/` file changed; the edits are in `agents/` and `tests/skill-evals/`.
+Net `skills/` word delta: **+170** by `wc -w` (51939 → 52109): loaded skill text +36 (writing-plans 2862 → 2898, budget
+2960), the unloaded writing-plans `SKILL.notes.txt` gloss +134. Nothing was removed: both additions are owner words.
 
 **The implementer's gate run is the run of record.** On 2026-12-01 every gate ran three times on an unchanged
 commit; an iOS gate of 20 min cost 40 min more; 150-250 min a day by the test review. The owner approved this
@@ -25,6 +26,16 @@ The wave review runs the wave's tests once on the merged result."
 - The wave review is not defined in the plugin, so its sentence is not carried here.
 - Scenarios `tests/skill-evals/lane-orchestrator/test-gate-record-reruns-only-stale.md` and
   `tests/skill-evals/implementer/test-gate-record-posted.md`: baseline FAIL, GREEN PASS for both (CREATION-LOGs).
+
+**The intact item runs only the task's tests; no Android compile without Kotlin or Android Files.** On 2026-12-01
+iOS-only tasks mt-m46x.10.42 and mt-m46x.10.45 carried `./gradlew :android:compileDebugKotlin`, and mt-i4sc.38.5 ran
+every class of `:common:compose:jetbrains:testAndroidHostTest` as its intact item, each in three gate layers. The owner
+approved parts (a) and (b) of Q-367 on mt-2g438; part (c) was not approved and is not written.
+
+- writing-plans, Writing the Gate: "A task's intact item runs only the tests of the files and classes the task touches,
+  never a whole module or suite. No Android compile on a task whose Files hold no Kotlin or Android file."
+- Scenario `tests/skill-evals/writing-plans/test-intact-item-scoped-to-touched-tests.md`: baseline FAIL; GREEN passes
+  (b) 3/3 and (a) 1/3 — two runs took the callers' 37 test classes as the intact item (CREATION-LOG).
 
 ## [1.4.85] - 2026-11-26
 
