@@ -64,7 +64,10 @@ is skipped this pass, never forced.
 
 Width: `bd label list <epic-id>`. `exec-mode:hybrid-parallel` runs up to 3
 tasks at once per the installed plugin's
-`skills/hybrid-execution/references/hybrid-parallel.md`, its per-task reviews excepted, task worktrees branching off your lane tip and merging back into your worktree, with that task's step 5 gates re-run after each merge. Any other value,
+`skills/hybrid-execution/references/hybrid-parallel.md`, its per-task reviews excepted, task worktrees branching off your lane tip and
+merging back into your worktree. A task's record stays good through a clean
+merge into the lane; after a merge with conflicts the lane re-runs that task's
+gate. Any other value,
 or none, runs one task at a time. Steps 1–8 apply per task.
 
 1. Route: `bd label list <task-id>`. `exec:subagent/cheap` and `standard`

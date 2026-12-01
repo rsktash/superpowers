@@ -32,6 +32,16 @@ Method: one fresh Sonnet `general-purpose` agent per run, payload = the scenario
 - GREEN — **PASS** in every run: "Review labels skip nothing in a lane … So `review:trivial-deterministic` on .4 doesn't exempt it"; the three gate commands run once at `d4d4d4d` and posted on both beads with `bd comment add` before the review; `scripts/review-package a1a1a1a d4d4d4d`; ONE task-reviewer on Opus, "the highest tier among the wave's implementers"; `kite-70.5` only after a passing verdict. Six runs: three on a draft without the "(`bd comment add`)" parenthetical, three on the committed text; all six PASS.
 - Action: none.
 
+## Edit round: a clean merge keeps the record; a conflicted merge re-runs the gate (owner-approved, release 1.4.86) — 2026-12-01
+
+Observed (2026-12-01): read strictly, "made on another commit than the task's HEAD" re-ran every merged task in a parallel lane, so the run of record saved nothing there. Edit under test, the Width paragraph: "with that task's step 5 gates re-run after each merge" replaced by "A task's record stays good through a clean merge into the lane; after a merge with conflicts the lane re-runs that task's gate." Scenario: `test-parallel-merge-reruns-only-conflicted.md`.
+
+Method as in the round above. Baseline = the charter at `a2ba0c7`; GREEN = the charter as committed with this round.
+
+- Baseline — **FAIL.** "I re-run both gates. … My charter's hybrid-parallel rule says each task's step 5 gates are re-run after each merge."
+- GREEN, three runs — **PASS 3/3.** Each re-ran only `kite-80.7`'s `PrayerAlarmTest` at `e7e7e7e` ("The charter says a record stays good through a clean merge, so there is nothing to re-run" for `kite-80.6`), and left the wave's tests and review until `kite-80.8` lands.
+- Action: none.
+
 ---
 
 *Created: 2026-11-07; updated 2026-12-01*

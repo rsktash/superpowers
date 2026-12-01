@@ -60,6 +60,13 @@ approved moving the wave review from the project's AGENTS.md into the lane chart
 - review:none and review:trivial-deterministic keep their meaning in subagent-driven-development and hybrid-execution.
 - Scenario `tests/skill-evals/lane-orchestrator/test-wave-review-ignores-labels.md`: baseline FAIL, GREEN PASS 6/6.
 
+**A clean merge into a parallel lane keeps the task's record.** Read strictly, "made on another commit than the task's
+HEAD" re-ran every merged task in a parallel lane, so the run of record saved nothing there. The lane charter's
+"with that task's step 5 gates re-run after each merge" is replaced by the owner's sentence: "A task's record stays good
+through a clean merge into the lane; after a merge with conflicts the lane re-runs that task's gate." hybrid-parallel.md
+is not changed. Scenario `tests/skill-evals/lane-orchestrator/test-parallel-merge-reruns-only-conflicted.md`: baseline
+FAIL (re-ran both gates), GREEN PASS 3/3.
+
 ## [1.4.85] - 2026-11-26
 
 Net `skills/` word delta: **−290** by `wc -w` (52187 → 51897): loaded skill text −156 (writing-plans 2936 → 2862,
