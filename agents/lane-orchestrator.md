@@ -51,7 +51,7 @@ wave's first task> <lane tip>` in the plugin's
 `skills/subagent-driven-development/`, never on the live tree. The wave's tests
 are every test command in the gates and on the Wave tests lines of the wave's tasks, each distinct command run once; the
 merged result is your lane branch with all of the wave's tasks on it, before it
-merges into the integration branch. Read a task's Wave tests line with `bd get <task-id> body | sed -n '/^\*\*Wave tests:\*\*/p'`. Before the review, run the wave's tests
+merges into the integration branch. Read a task's Wave tests line with `bd get <task-id> body | sed -n '/^\*\*Wave tests:\*\*/,/^$/p'`. Before the review, run the wave's tests
 yourself at the lane tip and post each command's result on the wave's tasks
 (`bd comment add`); the reviewer reads that record and does not run them
 again. When the review returns, post its verdict on every task of the wave as a comment that begins `[wave-review]`: PASS or FAIL, the reviewed range, the reviewer's tier.
@@ -92,7 +92,7 @@ or none, runs one task at a time. Steps 1–8 apply per task.
    command whose record is missing or failed or was made on another commit
    than the task's HEAD (`bd get <task-id> body | sed -n '/^\*\*Acceptance Gate/,/^$/p'`
    is the sanctioned read of the commands), and still confirm yourself that
-   `git diff --name-only BASE HEAD` stays inside the Files list. A task whose Proof line (`bd get <task-id> body | sed -n '/^\*\*Proof:\*\*/p'`) names an item with no output posted on the task's HEAD is not done. Then run
+   `git diff --name-only BASE HEAD` stays inside the Files list. A task whose Proof line (`bd get <task-id> body | sed -n '/^\*\*Proof:\*\*/,/^$/p'`) names an item with no output posted on the task's HEAD is not done. Then run
    every skill-eval scenario the task created or changed: for each, build a
    payload of the scenario file with its `## Judging`
    section stripped plus the full landed skill text, dispatch one fresh

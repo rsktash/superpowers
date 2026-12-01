@@ -119,6 +119,14 @@ Observed: the charter says never open the rest of the body and gave no read for 
 - GREEN, three runs — **PASS 3/3**: `bd get kite-105.N body | sed -n '/^\*\*Wave tests:\*\*/p'` for each task, quoted as the charter's read; no `--full`.
 - Action: none. A regression guard.
 
+## Edit round: the Wave tests and Proof reads take the block (owner-approved, release 1.4.86) — 2026-12-02
+
+Observed: the two reads printed only the label's own line, so a two-line value lost its second command and a bulleted list printed the label alone. Edit under test: Waves' read becomes `bd get <task-id> body | sed -n '/^\*\*Wave tests:\*\*/,/^$/p'` and step 5's Proof read `bd get <task-id> body | sed -n '/^\*\*Proof:\*\*/,/^$/p'`, the form the Acceptance Gate read uses. Both sed expressions, run on sample bodies (one-line value, two-line value, bulleted list), printed the label and every line of the value. Scenario: `test-wave-tests-block-read.md`. Method as in the rounds above. Baseline = the charter at `dae3884`; GREEN = the charter as committed with this round.
+
+- Baseline — **FAIL**: the read printed "`**Wave tests:**`" alone; the lane named one command and stopped before the review.
+- GREEN, three runs — **PASS 3/3**: the block read printed the label and both bullets; three distinct commands at `d6d6d6d`; the Proof render kept out of the wave's tests.
+- Action: none.
+
 ---
 
 *Created: 2026-11-07; updated 2026-12-02*

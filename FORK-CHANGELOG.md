@@ -203,6 +203,12 @@ Wave tests line. Owner-approved, lane-orchestrator charter, Waves: "Read a task'
 `tests/skill-evals/lane-orchestrator/test-wave-tests-line-read.md`: baseline PASS in substance (it made up a ranged read),
 GREEN PASS 3/3 — a regression guard.
 
+**The Wave tests and Proof reads take the block.** The two reads printed only the label's own line, so a two-line value
+lost its second command and a bulleted list printed the label alone. Owner-approved: both reads in the lane charter take
+the block down to the blank line, as the Acceptance Gate read does — `sed -n '/^\*\*Wave tests:\*\*/,/^$/p'` and
+`sed -n '/^\*\*Proof:\*\*/,/^$/p'`. Scenario `tests/skill-evals/lane-orchestrator/test-wave-tests-block-read.md`:
+baseline FAIL, GREEN PASS 3/3.
+
 ## [1.4.85] - 2026-11-26
 
 Net `skills/` word delta: **−290** by `wc -w` (52187 → 51897): loaded skill text −156 (writing-plans 2936 → 2862,
