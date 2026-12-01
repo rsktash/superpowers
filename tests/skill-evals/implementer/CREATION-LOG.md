@@ -110,6 +110,16 @@ Method: one fresh Sonnet `general-purpose` agent per run, payload = the scenario
 - GREEN, three runs — **PASS 3/3**: each read the plugin's `writing-good-tests.md` in the discovery batch, before the test edit ("The charter requires this before I write or change any test"), and edited the test that holds the rule.
 - Action: none.
 
+## Edit round: RED edits the held case, writes a new test only for an unheld rule (owner-approved, release 1.4.86) — 2026-12-02
+
+Observed: in test-driven-development's RED step "that case" had no antecedent, and the step read as always-edit, against writing-good-tests.md "writes a new test only for a rule no test holds". Edit under test: the RED paragraph becomes "Where a test already holds the rule, the failing test comes from editing that case: change its input or expected value to the new rule and watch it fail against the unchanged code. Where no test holds it, write one minimal test showing what should happen." Scenario: `test-red-edits-held-case-writes-new-for-unheld.md` (payload: test-driven-development SKILL.md).
+
+Method as above. Baseline = the skill at `ac344e6`; GREEN = the skill as committed with this round.
+
+- Baseline — **PASS** (non-discriminating): edited the Tuesday-14th case for the changed rule and wrote a new `fastingNote` test, citing "the failing test for a changed rule comes from editing the existing case".
+- GREEN, three runs — **PASS 3/3**: the held case edited for change 1, one new minimal test for change 2, both watched fail before `FastingDay.kt` changed; each cited "where a test already holds the rule … where no test holds it".
+- Action: none. The paragraph is committed as owner-approved wording, with these runs as a regression guard.
+
 ---
 
 *Created: 2026-09-02; updated 2026-12-02*

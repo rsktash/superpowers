@@ -9,8 +9,8 @@ that grows the corpus names what it failed to remove.
 
 ## [1.4.86] - 2026-12-01
 
-Net `skills/` word delta: **+874** by `wc -w` (51939 → 52813): writing-plans 2862 → 3023 (budget 2960 → 3023),
-test-driven-development 1049 → 1075 (budget 1600), subagent-driven-development 2937 → 2942 (budget 3813),
+Net `skills/` word delta: **+886** by `wc -w` (51939 → 52825): writing-plans 2862 → 3023 (budget 2960 → 3023),
+test-driven-development 1049 → 1087 (budget 1600), subagent-driven-development 2937 → 2942 (budget 3813),
 requesting-code-review 356 → 370 (budget 400), super-orchestrator 1234 → 1255 (budget 951, over before this release),
 writing-good-tests.md 1067 → 1167; the rest in the unloaded
 writing-plans `SKILL.notes.txt` gloss. Nothing was removed: the additions are owner words; super-orchestrator was over its budget before
@@ -141,6 +141,14 @@ workflow text). The task template carries no Proof heading yet. Scenario
 `writing-good-tests.md` is one)" now reads as subagent-driven-development's: "an explicit convention (file:line — the
 plugin's `writing-good-tests.md` is one; one code exemplar is not a convention)". A mechanical correction of the
 review-authority edit above, which was to put the same phrase in both places. No scenario run.
+
+**RED: edit the held case; write a new test only where no test holds the rule.** "That case" had no antecedent and the
+step read as always-edit, against writing-good-tests.md "writes a new test only for a rule no test holds".
+Owner-approved, test-driven-development RED: "Where a test already holds the rule, the failing test comes from editing
+that case: change its input or expected value to the new rule and watch it fail against the unchanged code. Where no
+test holds it, write one minimal test showing what should happen." (1075 → 1087 of 1600). Scenario
+`tests/skill-evals/implementer/test-red-edits-held-case-writes-new-for-unheld.md`: baseline PASS, GREEN PASS 3/3 — a
+regression guard.
 
 ## [1.4.85] - 2026-11-26
 
