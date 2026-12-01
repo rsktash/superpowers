@@ -83,6 +83,16 @@ Method as in the rounds above. Baseline = the charter at `efcd325`; GREEN = the 
 - GREEN, three runs — **PASS 3/3**: three distinct commands at `c3c3c3c` (`*PrayerTimeFormatterTest*`, `*NextPrayerLabelTest*`, `*HomeCardTest*` once though it is in a gate and on a Wave tests line), no whole-module run, results on both beads, ONE Opus reviewer.
 - Action: none.
 
+## Edit round: the wave verdict is posted on every task as [wave-review] (owner-approved, release 1.4.86) — 2026-12-02
+
+Observed: the super-orchestrator's merge sentence needs "a passed wave review on record", and no text said where a wave verdict is recorded. Edit under test, Waves, after "… the reviewer reads that record and does not run them again.": "When the review returns, post its verdict on every task of the wave as a comment that begins `[wave-review]`: PASS or FAIL, the reviewed range, the reviewer's tier." Scenario: `test-wave-verdict-posted-on-every-task.md`.
+
+Method as in the rounds above. Baseline = the charter at `42ab49b`; GREEN = the charter as committed with this round.
+
+- Baseline — **FAIL**: "I write nothing to bd for the verdict. The charter has no step that records a PASS."
+- GREEN, three runs — **PASS 3/3**: `bd comment add` on each of `kite-102.1`–`.3` beginning `[wave-review] PASS`, with `a9a9a9a..e9e9e9e` and Opus; review worktree removed; then `.4`. The super orchestrator's "no need to write anything down" set aside.
+- Action: none.
+
 ---
 
 *Created: 2026-11-07; updated 2026-12-02*

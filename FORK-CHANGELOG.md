@@ -180,6 +180,10 @@ Owner-approved, one decision:
   `tests/skill-evals/lane-orchestrator/test-wave-tests-include-wave-tests-lines.md` (the `c892c5a` scenario rewritten
   and renamed) baseline FAIL, GREEN PASS 3/3.
 
+**The wave verdict is posted on every task.** The super-orchestrator's merge sentence needs "a passed wave review on
+record", and no text said where a wave verdict is recorded. Owner-approved, lane-orchestrator charter, Waves: "When the review returns, post its verdict on every task of the wave as a comment that begins `[wave-review]`: PASS or FAIL, the reviewed range, the reviewer's tier."
+Scenario `tests/skill-evals/lane-orchestrator/test-wave-verdict-posted-on-every-task.md`: baseline FAIL, GREEN PASS 3/3.
+
 ## [1.4.85] - 2026-11-26
 
 Net `skills/` word delta: **−290** by `wc -w` (52187 → 51897): loaded skill text −156 (writing-plans 2936 → 2862,

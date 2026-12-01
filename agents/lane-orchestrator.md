@@ -54,7 +54,7 @@ merged result is your lane branch with all of the wave's tasks on it, before it
 merges into the integration branch. Before the review, run the wave's tests
 yourself at the lane tip and post each command's result on the wave's tasks
 (`bd comment add`); the reviewer reads that record and does not run them
-again.
+again. When the review returns, post its verdict on every task of the wave as a comment that begins `[wave-review]`: PASS or FAIL, the reviewed range, the reviewer's tier.
 
 ## The loop
 
