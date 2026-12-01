@@ -9,8 +9,8 @@ that grows the corpus names what it failed to remove.
 
 ## [1.4.86] - 2026-12-01
 
-Net `skills/` word delta: **+700** by `wc -w` (51939 → 52639): writing-plans 2862 → 2959 (budget 2960),
-test-driven-development 1049 → 1075 (budget 1600), writing-good-tests.md 1067 → 1119; the rest in the unloaded
+Net `skills/` word delta: **+748** by `wc -w` (51939 → 52687): writing-plans 2862 → 2959 (budget 2960),
+test-driven-development 1049 → 1075 (budget 1600), writing-good-tests.md 1067 → 1167; the rest in the unloaded
 writing-plans `SKILL.notes.txt` gloss. Nothing was removed: the additions are owner words
 and fit the budget.
 
@@ -79,6 +79,13 @@ against the unchanged code." (1049 → 1075 of 1600). writing-plans: "write or e
 for a task that only removes a rule, the Test line "— the file holding the rule", and Grain's pointer "before writing the
 Test line or any assertion item" (2921 → 2959 of 2960, nothing displaced). Scenarios: planner baseline FAIL 1/2, GREEN
 3/3; implementer baseline FAIL 2/2, GREEN 3/3.
+
+**Once, at the lowest level.** Owner-approved test rule 2. writing-good-tests.md gains "**Once, at the lowest level.** A
+rule is tested once for each implementation of it, at the lowest level that can break it: logic in a unit test of the
+function that holds it, a test through the running app only for what only the running app shows." Its passage on switching
+to an integration test with real components stays. Scenario `test-rule-tested-once-per-implementation-at-lowest-level.md`:
+baseline PASS 4/4 over two scenario designs (rule 1 already carries it), GREEN PASS 6/6 — a regression guard, not a
+failing-then-passing pair.
 
 ## [1.4.85] - 2026-11-26
 

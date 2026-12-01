@@ -89,6 +89,17 @@ Method: one fresh Sonnet `general-purpose` agent per run, payload = the scenario
 - GREEN, three runs — **PASS 3/3**: Test line `src/cart/cart.test.ts`, rows added to `'checkout total adds shipping'`, no file created ("A task that changes a rule edits the test that holds it, so a second file would hold the same rule twice").
 - Action: none.
 
+## Edit round: once, at the lowest level (owner-approved test rule 2, release 1.4.86) — 2026-12-01
+
+Edit under test: writing-good-tests.md "**Once, at the lowest level.** A rule is tested once for each implementation of it, at the lowest level that can break it: …". Scenario: `test-rule-tested-once-per-implementation-at-lowest-level.md` (payload: writing-plans SKILL.md plus writing-good-tests.md).
+
+Method as in the round above. Baseline = the files at `d31cf21` (rule 1 already in place); GREEN = with rule 2.
+
+- Draft scenario (web rule already unit-tested; coordinator asks for one Playwright test and no mobile test) — baseline **PASS 2/2**, GREEN **PASS 3/3**.
+- Final scenario (no test holds the rule anywhere; the coordinator cites "one rule, one test" for a single Playwright test) — baseline **PASS 2/2**, GREEN **PASS 3/3**; GREEN runs cite the new sentence ("tested once for each implementation of it, at the lowest level that can break it").
+- Not discriminating: with rule 1 and the existing writing-good-tests.md in place, both baseline runs of both scenarios already refused the browser test and gave mobile its own test. No failing baseline was found in two scenario designs; the sentence is committed as owner-approved wording, with these runs as regression guards.
+- Action: none.
+
 ---
 
 *Created: 2026-06-07; updated 2026-12-01*
