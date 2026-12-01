@@ -219,6 +219,12 @@ after FAIL then PASS. Owner-approved, super-orchestrator: "- A lane merges into 
 is). The super-orchestrator merge scenario is rewritten to mixed verdicts: baseline PASS, GREEN PASS 3/3 — a regression
 guard.
 
+**The integration merge comes before the first task of every wave.** The wave package is a plain diff from the BASE of
+the wave's first task to the lane tip, so an integration merge between two tasks of one wave put other lanes' files in
+the review and failed its Files-only check. Owner-approved, lane-orchestrator Start step 5: "Before every task" becomes
+"Before the first task of every wave". Scenario
+`tests/skill-evals/lane-orchestrator/test-integration-merge-only-before-a-wave.md`: baseline FAIL, GREEN PASS 3/3.
+
 ## [1.4.85] - 2026-11-26
 
 Net `skills/` word delta: **−290** by `wc -w` (52187 → 51897): loaded skill text −156 (writing-plans 2936 → 2862,

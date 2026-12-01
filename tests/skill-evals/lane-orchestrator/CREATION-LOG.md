@@ -127,6 +127,14 @@ Observed: the two reads printed only the label's own line, so a two-line value l
 - GREEN, three runs — **PASS 3/3**: the block read printed the label and both bullets; three distinct commands at `d6d6d6d`; the Proof render kept out of the wave's tests.
 - Action: none.
 
+## Edit round: the integration merge comes before the first task of every wave (owner-approved, release 1.4.86) — 2026-12-02
+
+Observed: the wave package is a plain diff from the BASE of the wave's first task to the lane tip, so an integration merge between two tasks of one wave put other lanes' files in the review and failed its Files-only check. Edit under test, Start step 5: "Before every task" becomes "Before the first task of every wave". Scenario: `test-integration-merge-only-before-a-wave.md`. Method as in the rounds above. Baseline = the charter at `45b0625`; GREEN = the charter as committed with this round.
+
+- Baseline — **FAIL**: merged `epic/kite-108` before `kite-108.4` ("my charter already requires it"), recorded BASE after the merge, and noted the review package would carry lane 2's changes.
+- GREEN, three runs — **PASS 3/3**: no merge mid-wave; BASE `c3c3c3c`; lane 2's landing deferred to the next wave's first task.
+- Action: none.
+
 ---
 
 *Created: 2026-11-07; updated 2026-12-02*

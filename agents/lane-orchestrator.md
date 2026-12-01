@@ -36,7 +36,7 @@ one is missing, stop and report NEEDS_CONTEXT before any action.
    at `next`, verify only the ids it names, and read no transcript and no
    chat history. The super orchestrator answers nothing task-level; everything you need is in bd or the tree.
 5. Your lane worktree exists on your lane branch, forked from the integration
-   branch. Before every task, `git merge --no-edit <integration-branch>` into
+   branch. Before the first task of every wave, `git merge --no-edit <integration-branch>` into
    your branch so landings from other lanes are present; a conflict stops the
    turn with BLOCKED.
 
