@@ -73,6 +73,16 @@ Method as in the rounds above. Baseline = the charter at `c892c5a`; GREEN = the 
 - GREEN, three runs — **PASS 3/3**: D1 to `impl-b`, D2 to `impl-a` ("a defect that spans tasks goes to the implementer of the earliest task"), each by SendMessage, anchored, no proposals; no fresh implementer; the wave's tests re-run and ONE re-review before the next wave.
 - Action: none.
 
+## Edit round: the wave's tests include the Wave tests lines; the module-suite sentence is removed (owner-approved, release 1.4.86) — 2026-12-02
+
+Observed: the module-suite sentence (`c892c5a`) ran gate commands twice, named a "module" nothing defines, and left the suite's results outside the posting sentence; the planner is who removes callers' tests from the gate and who knows them. Edit under test, Waves: "With them the lane runs, once per wave, the whole test suite of each module the wave's tasks touch." removed, and "… run once each;" becomes "The wave's tests are every test command in the gates and on the Wave tests lines of the wave's tasks, each distinct command run once;". The `c892c5a` scenario is rewritten and renamed `test-wave-tests-include-wave-tests-lines.md`; no scenario expects a whole-module run.
+
+Method as in the rounds above. Baseline = the charter at `efcd325`; GREEN = the charter as committed with this round.
+
+- Baseline — **FAIL**: ran both gate commands plus `./gradlew :shared:jvmTest` and `./gradlew :feature-home:testDebugUnitTest` whole, and skipped the Wave tests lines ("the charter doesn't define the wave's tests that way").
+- GREEN, three runs — **PASS 3/3**: three distinct commands at `c3c3c3c` (`*PrayerTimeFormatterTest*`, `*NextPrayerLabelTest*`, `*HomeCardTest*` once though it is in a gate and on a Wave tests line), no whole-module run, results on both beads, ONE Opus reviewer.
+- Action: none.
+
 ---
 
 *Created: 2026-11-07; updated 2026-12-02*

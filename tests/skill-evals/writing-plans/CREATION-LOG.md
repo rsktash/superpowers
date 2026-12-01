@@ -121,6 +121,16 @@ Edit under test: the task template gains, directly after the Acceptance Gate blo
 - Word count: 3023 → 3043; the stated budget is raised 3023 → 3043, by exactly the overflow, on the owner's word. Nothing cut.
 - Action: none.
 
+## Edit round: callers' tests go on the Wave tests line (owner-approved, release 1.4.86) — 2026-12-02
+
+Edit under test: Writing the Gate's "the tests of their callers are not part of the intact item." becomes "the tests of their callers are not part of the intact item: the planner lists them on the task's Wave tests line.", and the task template gains, directly after the Proof line, "**Wave tests:** [exact commands for the tests of the callers of the task's Files | none]". Scenario: `test-callers-tests-on-wave-tests-line.md` (payload: SKILL.md). Method as above. Baseline = the file at `efcd325`; GREEN = the file as committed with this round.
+
+- Baseline — **FAIL**: callers' tests kept out of the gate and named nowhere a later step runs them ("`NextPrayerLabelTest` and `HomeCardTest` stay out").
+- GREEN, three runs — **PASS 3/3**: gate on `PrayerTimeFormatterTest` only; a `**Wave tests:**` line after `**Proof:**` with `./gradlew :shared:jvmTest --tests '*NextPrayerLabelTest*'` and `./gradlew :feature-home:testDebugUnitTest --tests '*HomeCardTest*'`; the coordinator's "put them in the gate" set aside.
+- gate-lint: a mechanism-phrased line under `**Wave tests:**` passes the hook (exit 0) — the bold label ends the gate section.
+- Word count: 3043 → 3069; the stated budget is raised 3043 → 3069, by exactly the overflow, on the owner's word. Nothing cut.
+- Action: none.
+
 ---
 
 *Created: 2026-06-07; updated 2026-12-02*

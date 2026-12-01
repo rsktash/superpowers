@@ -9,7 +9,7 @@ that grows the corpus names what it failed to remove.
 
 ## [1.4.86] - 2026-12-01
 
-Net `skills/` word delta: **+906** by `wc -w` (51939 → 52845): writing-plans 2862 → 3043 (budget 2960 → 3043),
+Net `skills/` word delta: **+932** by `wc -w` (51939 → 52871): writing-plans 2862 → 3069 (budget 2960 → 3069),
 test-driven-development 1049 → 1087 (budget 1600), subagent-driven-development 2937 → 2942 (budget 3813),
 requesting-code-review 356 → 370 (budget 400), super-orchestrator 1234 → 1255 (budget 951, over before this release),
 writing-good-tests.md 1067 → 1167; the rest in the unloaded
@@ -166,6 +166,19 @@ Gate block: "**Proof:** [each thing that shows the task done but cannot fail lat
 (checked on a sample body). writing-plans 3023 → 3043; its stated budget is raised 3023 → 3043 by exactly the overflow.
 Scenario `tests/skill-evals/writing-plans/test-proof-line-in-task-body.md`: baseline PASS in substance (label form
 differed), GREEN PASS 3/3 — a regression guard.
+
+**The callers' tests go on the task's Wave tests line; the wave runs those, not whole modules.** This replaces the
+module-suite sentence above (`c892c5a`): it ran gate commands twice, named a "module" nothing defines, and left the
+suite's results outside the posting sentence; the planner is who removes callers' tests from the gate and who knows them.
+Owner-approved, one decision:
+
+- writing-plans, Writing the Gate: "the tests of their callers are not part of the intact item: the planner lists them on the task's Wave tests line." Task template, after the Proof line: "**Wave tests:** [exact commands for the tests of the callers of the task's Files | none]". writing-plans 3043 → 3069;
+  its stated budget is raised 3043 → 3069 by exactly the overflow.
+- lane-orchestrator charter, Waves: "With them the lane runs, once per wave, the whole test suite of each module the
+  wave's tasks touch." is removed, and the wave's tests read "The wave's tests are every test command in the gates and on the Wave tests lines of the wave's tasks, each distinct command run once;".
+- Scenarios: `tests/skill-evals/writing-plans/test-callers-tests-on-wave-tests-line.md` baseline FAIL, GREEN PASS 3/3;
+  `tests/skill-evals/lane-orchestrator/test-wave-tests-include-wave-tests-lines.md` (the `c892c5a` scenario rewritten
+  and renamed) baseline FAIL, GREEN PASS 3/3.
 
 ## [1.4.85] - 2026-11-26
 
