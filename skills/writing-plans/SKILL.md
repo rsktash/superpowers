@@ -62,7 +62,7 @@ The exception — wide mechanical refactors — sequence as **expand–contract*
 
 ## Task Granularity
 
-**The TDD skeleton is mandatory and never collapses:** write the failing test → run it and observe RED → implement → run GREEN → commit.
+**The TDD skeleton is mandatory and never collapses:** write or edit the failing test → run it and observe RED → implement → run GREEN → commit. The one exception: a task that only removes a rule deletes the test with the code and runs what remains; that is its whole test step.
 
 **Size:** one coherent concern. Tripwires — more than ~5 non-test files, or an expected diff beyond ~500 LOC, or an executor context estimate past ~150K tokens — presume a split along the file map. Titles must not contain "and": two concerns, two tasks.
 
@@ -113,7 +113,7 @@ All gate commands run together and report together in this turn — the verifica
 **Files:**
 - Create: `exact/path`
 - Modify: `exact/path` — [the intent of the change]
-- Test: `exact/path`
+- Test: `exact/path` — the file holding the rule
 
 **Before you start — ONE turn (discovery batch):**
 - Read: this task's map rows and seam rows, and every symbol they name, found by grep
@@ -134,7 +134,7 @@ symbol: reusedThing @ its/home.ts
 
 Every gate item is an outcome you observe, machine-verifiable — "test_validate_jwt_expired passes", never "works correctly" — and falsifiable against under-doing: write it so under-coverage fails ("every variant has its own assertion"). Gates collectively exercise the regime the artifact exists to survive — the second page, the full buffer — never only the one-of-everything case; and at least one item names what must stay intact, checked on that same regime. A task's intact item runs only the tests of the files and classes the task touches, never a whole module or suite. A task's gate builds or compiles only the platforms its Files belong to. The files and classes a task touches are those in its Files; the tests of their callers are not part of the intact item. Mechanisms ("flag X is set", "Y is called") belong in steps, not gates. Visual work's gate names what the owner verifies against pixels. The planner names the searches the task's discovery batch runs and what each is expected to find.
 
-**Grain.** A gate item names one behaviour, not one datum. Where a behaviour holds over N things of a kind, write ONE table-driven item whose table is derived at run time from the same source the code reads (a directory listing, a schema catalogue, an exported registry, a locale file) and whose expectation is the derived set plus its count — never a literal roster the next addition must extend, which is the change detector `writing-good-tests.md` bans. Where a command can observe the outcome, the gate item IS that command with its expected count; an assertion item is written only where no command can. A review finding is fixed on the case that already covers the behaviour, never by adding a round-specific case. Coarsening tasks coarsens their gates: a merged task's gate is the union of behaviours, not the concatenation of its sources' items. Read `writing-good-tests.md` before writing any assertion item.
+**Grain.** A gate item names one behaviour, not one datum. Where a behaviour holds over N things of a kind, write ONE table-driven item whose table is derived at run time from the same source the code reads (a directory listing, a schema catalogue, an exported registry, a locale file) and whose expectation is the derived set plus its count — never a literal roster the next addition must extend, which is the change detector `writing-good-tests.md` bans. Where a command can observe the outcome, the gate item IS that command with its expected count; an assertion item is written only where no command can. A review finding is fixed on the case that already covers the behaviour, never by adding a round-specific case. Coarsening tasks coarsens their gates: a merged task's gate is the union of behaviours, not the concatenation of its sources' items. Read `writing-good-tests.md` before writing the Test line or any assertion item.
 
 ## Exploration Map
 

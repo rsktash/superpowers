@@ -70,7 +70,7 @@ digraph tdd_cycle {
 
 ### RED - Write Failing Test
 
-Write one minimal test showing what should happen.
+Write one minimal test showing what should happen. The failing test comes from editing that case: change its input or expected value to the new rule and watch it fail against the unchanged code.
 
 <Good>
 ```typescript

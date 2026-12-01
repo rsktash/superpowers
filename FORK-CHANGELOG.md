@@ -9,8 +9,9 @@ that grows the corpus names what it failed to remove.
 
 ## [1.4.86] - 2026-12-01
 
-Net `skills/` word delta: **+383** by `wc -w` (51939 → 52322): loaded skill text +59 (writing-plans 2862 → 2921, budget
-2960), the rest in the unloaded writing-plans `SKILL.notes.txt` gloss. Nothing was removed: the additions are owner words
+Net `skills/` word delta: **+700** by `wc -w` (51939 → 52639): writing-plans 2862 → 2959 (budget 2960),
+test-driven-development 1049 → 1075 (budget 1600), writing-good-tests.md 1067 → 1119; the rest in the unloaded
+writing-plans `SKILL.notes.txt` gloss. Nothing was removed: the additions are owner words
 and fit the budget.
 
 **The implementer's gate run is the run of record.** On 2026-12-01 every gate ran three times on an unchanged
@@ -69,6 +70,15 @@ FAIL (re-ran both gates), GREEN PASS 3/3.
 - The lane charter's pointer to hybrid-parallel.md now excepts both its per-task reviews and its per-merge re-runs,
   so the reference's "after EACH merge" no longer contradicts the lane's rule. With hybrid-parallel.md in the payload,
   old pointer 3/3 and new pointer 3/3 (CREATION-LOG).
+
+**One rule, one test.** Owner-approved test rule 1. writing-good-tests.md gains "**One rule, one test.** A test belongs
+to a product rule, not to a task: a task that changes a rule edits the test that holds it, and writes a new test only for
+a rule no test holds; a task that removes a rule deletes its test in the same commit." test-driven-development's RED step
+gains "The failing test comes from editing that case: change its input or expected value to the new rule and watch it fail
+against the unchanged code." (1049 → 1075 of 1600). writing-plans: "write or edit the failing test", the one exception
+for a task that only removes a rule, the Test line "— the file holding the rule", and Grain's pointer "before writing the
+Test line or any assertion item" (2921 → 2959 of 2960, nothing displaced). Scenarios: planner baseline FAIL 1/2, GREEN
+3/3; implementer baseline FAIL 2/2, GREEN 3/3.
 
 ## [1.4.85] - 2026-11-26
 

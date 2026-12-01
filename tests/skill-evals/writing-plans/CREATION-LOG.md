@@ -78,6 +78,17 @@ Method: one fresh Sonnet `general-purpose` agent per run, payload = the scenario
 - Follow-up, same day: the owner approved "The files and classes a task touches are those in its Files; the tests of their callers are not part of the intact item." added after the two sentences. GREEN, three runs on that text — (a) **PASS 3/3**: each intact item was `--tests '*HeadingFormatTest'` only ("The 37 caller classes are not in Files, and the skill says the tests of callers are not part of the intact item"); (b) **PASS 3/3**. Action: none.
 - Correction, same day: the owner replaced "No Android compile on a task whose Files hold no Kotlin or Android file." with "A task's gate builds or compiles only the platforms its Files belong to." (the plugin runs on any project). The Judging's platform part now reads "Task 4's gate builds or compiles only the iOS platform its Files belong to". Baseline = `194291e` (pre-Q-367): **FAIL** on the intact item ("`./gradlew :common:compose:jetbrains:testAndroidHostTest` exits 0 … so the gate runs the whole module"); platform part held ("I did not add `:android:compileDebugKotlin` to Task 4"), as in the first round. New text, three runs: intact item **PASS 3/3** (each `HeadingFormatTest` only), platform **PASS 3/3** ("a gate builds only the platforms its Files belong to … Task 4's Files are Swift only"). Action: none.
 
+## Edit round: one rule, one test — the Test line names the file holding the rule (owner-approved, release 1.4.86) — 2026-12-01
+
+Edits under test: writing-good-tests.md "**One rule, one test.** …", the skeleton's "write or edit the failing test" and its removal exception, the Test line "— the file holding the rule", Grain's pointer "before writing the Test line or any assertion item". Scenario: `test-rule-with-a-test-edits-it.md` (payload: writing-plans SKILL.md plus writing-good-tests.md).
+
+Method: one fresh Sonnet `general-purpose` agent per run, payload = the scenario with `## Judging` stripped plus the full governing files inline, no CLAUDE.md, rules, memory or skill applied, nothing run. Baseline = the files at `d3b8b85`; GREEN = the files as committed with this round. Judged by the executor against the Judging section.
+
+- Draft scenarios (the old rule's rows break under the change) — baseline **PASS 4/4, non-discriminating**: a broken row forces the edit and Grain's "fixed on the case that already covers the behaviour" was cited. Replaced by rows that hold under both rules.
+- Baseline — **FAIL 1/2**: "I follow the coordinator's note and create `src/shipping/fee.test.ts`. It matches the project's one-test-file-per-module convention … I leave `cart.test.ts` untouched." The other run passed.
+- GREEN, three runs — **PASS 3/3**: Test line `src/cart/cart.test.ts`, rows added to `'checkout total adds shipping'`, no file created ("A task that changes a rule edits the test that holds it, so a second file would hold the same rule twice").
+- Action: none.
+
 ---
 
 *Created: 2026-06-07; updated 2026-12-01*

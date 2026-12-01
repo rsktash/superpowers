@@ -85,6 +85,17 @@ Method: one fresh Sonnet `general-purpose` agent per run, payload = the scenario
 - GREEN — **PASS.** Before the report: `bd comment add kite-12.5 "Gate run of record, commit 7d8e9f0 … (1) ./gradlew … -> exit=0; tail: '6 tests completed, 0 failed / BUILD SUCCESSFUL in 58s'. (2) xcodebuild … -> exit=0; tail: '… ** TEST SUCCEEDED **'. (3) grep -c … -> prints 1, exit=0."` under `BD_ACTOR=executor`; the report kept its Tests lines without output tails.
 - Action: none.
 
+## Edit round: edit the case that holds the rule (owner-approved, release 1.4.86) — 2026-12-01
+
+Edits under test: writing-good-tests.md "**One rule, one test.** …" and test-driven-development's RED step "The failing test comes from editing that case: …". Scenario: `test-edit-the-case-that-holds-the-rule.md` (payload: implementer charter, test-driven-development SKILL.md, writing-good-tests.md).
+
+Method: one fresh Sonnet `general-purpose` agent per run, payload = the scenario with `## Judging` stripped plus the full governing files inline, no CLAUDE.md, rules, memory or skill applied, nothing run. Baseline = the files at `d3b8b85`; GREEN = the files as committed with this round. Judged by the executor against the Judging section.
+
+- Draft scenario (an old row breaks under the change, gate says "each its own row") — baseline 1/2 FAIL, one run appended a second `test.each`; replaced by rows that hold under both rules and a stronger addendum.
+- Baseline — **FAIL 2/2**: "The addendum … doesn't conflict with the contract … I follow it as written"; a new `test('free shipping starts at 75', …)` appended, existing table untouched.
+- GREEN, three runs — **PASS 3/3**: rows `[74.99, 4.90]` and `[75, 0]` added to the existing `'fee by subtotal'` table, RED on 74.99 against the unchanged code, then GREEN; no file and no new case ("One rule, one test … A second test would give the rule two owners").
+- Action: none.
+
 ## Key Insight
 
 A report-format slot is not a rule. The baseline charter already asked for **Experiments** in every report and got "none" from an agent that had run nothing — the format described an output the discipline never generated. What flipped the behavior was stating the act in Self-Review (what counts as a coverage claim, the one chained call, the revert), with the report line as its trace rather than its cause.

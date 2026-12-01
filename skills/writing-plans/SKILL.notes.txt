@@ -393,3 +393,18 @@ CAUSE: the plugin runs on any project; Android and Kotlin are one project's plat
 EVIDENCE: the same scenario, Judging re-stated on platforms; baseline (pre-Q-367 text) FAIL on the
   intact item, platform part already held; new text three runs, intact item 3/3, platform 3/3
   (CREATION-LOG).
+
+### (2026-12-01) One rule, one test: the skeleton edits the test that holds the rule.
+RULE CHANGE: Task Granularity's skeleton reads "write or edit the failing test" and gains one
+  exception: "a task that only removes a rule deletes the test with the code and runs what
+  remains; that is its whole test step." The template's Test line reads "the file holding the
+  rule"; Grain's pointer sends the planner to writing-good-tests.md "before writing the Test line
+  or any assertion item". The rule itself lives in writing-good-tests.md ("One rule, one test.")
+  and the RED step of test-driven-development. Owner-approved; nothing displaced (2921 → 2959 of
+  2960).
+
+CAUSE: test rule 1 of the owner's four test rules: tests belonged to tasks, so a task that
+  changed a rule wrote a new test beside the one that already held it.
+
+EVIDENCE: tests/skill-evals/writing-plans/test-rule-with-a-test-edits-it.md and
+  tests/skill-evals/implementer/test-edit-the-case-that-holds-the-rule.md (CREATION-LOGs).

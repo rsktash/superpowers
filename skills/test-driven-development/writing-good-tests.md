@@ -13,6 +13,8 @@ here:
 2. Every test exercises the real thing
 ```
 
+**One rule, one test.** A test belongs to a product rule, not to a task: a task that changes a rule edits the test that holds it, and writes a new test only for a rule no test holds; a task that removes a rule deletes its test in the same commit.
+
 ## Principle 1: Name the Break
 
 Before writing the test body, answer: **what production change should
