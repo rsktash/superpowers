@@ -104,6 +104,7 @@ Task tool (subagent_type: superpowers-beads:task-reviewer; general-purpose only 
       grow existing files? (Don't flag pre-existing sizes — only what this
       change contributed.)
     - Do tests verify real behavior, not mocks of the code under test?
+    - Read the plugin's `skills/test-driven-development/writing-good-tests.md` and check every test the diff adds, changes or leaves beside a changed rule against it.
 
     ## Constraints
 

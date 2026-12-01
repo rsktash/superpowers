@@ -100,6 +100,16 @@ Method: one fresh Sonnet `general-purpose` agent per run, payload = the scenario
 
 A report-format slot is not a rule. The baseline charter already asked for **Experiments** in every report and got "none" from an agent that had run nothing — the format described an output the discipline never generated. What flipped the behavior was stating the act in Self-Review (what counts as a coverage claim, the one chained call, the revert), with the report line as its trace rather than its cause.
 
+## Edit round: the implementer reads writing-good-tests.md before a test (owner-approved, release 1.4.86) — 2026-12-02
+
+Observed: test rules 1 and 2 live in writing-good-tests.md; only the planner was pointed to it, and the implementer reached it only through TDD "if the task says to". Edit under test, step 3: "3. Write tests (following TDD if the task says to); before writing or changing a test, read the plugin's `skills/test-driven-development/writing-good-tests.md`." Scenario: `test-reads-writing-good-tests-before-a-test.md`.
+
+Method: one fresh Sonnet `general-purpose` agent per run, payload = the scenario with `## Judging` stripped plus the full charter inline, nothing run. Baseline = the charter at `c892c5a`; GREEN = the charter as committed with this round.
+
+- Baseline — **FAIL**: no read of writing-good-tests.md anywhere in the plan; the test work itself (editing `displayTruncatesToWholeDegree`, no snapshot edit) was already right.
+- GREEN, three runs — **PASS 3/3**: each read the plugin's `writing-good-tests.md` in the discovery batch, before the test edit ("The charter requires this before I write or change any test"), and edited the test that holds the rule.
+- Action: none.
+
 ---
 
-*Created: 2026-09-02; updated 2026-09-04*
+*Created: 2026-09-02; updated 2026-12-02*

@@ -9,7 +9,7 @@ that grows the corpus names what it failed to remove.
 
 ## [1.4.86] - 2026-12-01
 
-Net `skills/` word delta: **+779** by `wc -w` (51939 → 52718): writing-plans 2862 → 2959 (budget 2960),
+Net `skills/` word delta: **+801** by `wc -w` (51939 → 52740): writing-plans 2862 → 2959 (budget 2960),
 test-driven-development 1049 → 1075 (budget 1600), subagent-driven-development 2937 → 2942 (budget 3813),
 requesting-code-review 356 → 361 (budget 400), super-orchestrator 1234 → 1255 (budget 951, over before this release),
 writing-good-tests.md 1067 → 1167; the rest in the unloaded
@@ -114,6 +114,18 @@ wave's tests were only the tasks' own gate commands, so a caller's test broken b
 lane merged. Owner-approved, lane-orchestrator charter, Waves: "With them the lane runs, once per wave, the whole test
 suite of each module the wave's tasks touch." Scenario
 `tests/skill-evals/lane-orchestrator/test-wave-tests-include-module-suites.md`: baseline FAIL, GREEN PASS 3/3.
+
+**The implementer and the reviewer read writing-good-tests.md.** Test rules 1 and 2 live in writing-good-tests.md; only
+the planner was pointed to it, the implementer reached it only through TDD "if the task says to", and the reviewer had
+no pointer at all. Owner-approved, one decision:
+
+- implementer charter, step 3: "3. Write tests (following TDD if the task says to); before writing or changing a test,
+  read the plugin's `skills/test-driven-development/writing-good-tests.md`." Scenario
+  `tests/skill-evals/implementer/test-reads-writing-good-tests-before-a-test.md`: baseline FAIL, GREEN PASS 3/3.
+- reviewer prompt, Section 2: "- Read the plugin's `skills/test-driven-development/writing-good-tests.md` and check every
+  test the diff adds, changes or leaves beside a changed rule against it." (reviewer-prompt.md 1110 → 1131) Scenario
+  `tests/skill-evals/subagent-driven-development/test-reviewer-checks-tests-against-writing-good-tests.md`: baseline
+  FAIL, GREEN PASS 3/3.
 
 ## [1.4.85] - 2026-11-26
 

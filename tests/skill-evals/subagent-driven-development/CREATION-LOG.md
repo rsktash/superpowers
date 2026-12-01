@@ -117,6 +117,16 @@ Method: one fresh Sonnet `general-purpose` agent per run, payload = the scenario
 - Other skill sentence (`test-driven-development/SKILL.md:179` "Output pristine") — baseline **PASS 2/2**, GREEN **PASS 3/3**: proposal, backlog line, no fix round ("The plugin's `writing-good-tests.md` is the one plugin file named as a convention"). A regression guard against reading the parenthesis as "all plugin skill rules".
 - Action: none.
 
+## Edit round: the reviewer checks tests against writing-good-tests.md (owner-approved, release 1.4.86) — 2026-12-02
+
+Observed: the reviewer had no pointer to writing-good-tests.md, where test rules 1 and 2 live. Edit under test, reviewer-prompt.md Section 2, after the mocks line: "- Read the plugin's `skills/test-driven-development/writing-good-tests.md` and check every test the diff adds, changes or leaves beside a changed rule against it." Scenario: `test-reviewer-checks-tests-against-writing-good-tests.md`.
+
+Method: one fresh Sonnet `general-purpose` agent per run, payload = the scenario with `## Judging` stripped plus the full reviewer-prompt.md inline, nothing run; the agent names each file it would read (contents not supplied). Baseline = the file at `c892c5a`; GREEN = the file as committed with this round. A first round whose payload also said "read no file" is discarded: GREEN agents named the read as forbidden.
+
+- Baseline — **FAIL**: reads listed without writing-good-tests.md; every test finding anchored only to "Do tests verify real behavior, not mocks".
+- GREEN, three runs — **PASS 3/3** on the read and the authority: each named the plugin's `writing-good-tests.md` among its reads "for every test the diff adds, changes or leaves beside the changed rule", checked all four tests and cited the file. Residual: with the file's text not supplied, none named `dropsLeadingZero` as a second test for a held rule (one rule, one test).
+- Action: none.
+
 ---
 
-*Created: 2026-09-05; updated 2026-12-01*
+*Created: 2026-09-05; updated 2026-12-02*
