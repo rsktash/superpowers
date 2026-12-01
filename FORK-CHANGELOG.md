@@ -9,7 +9,7 @@ that grows the corpus names what it failed to remove.
 
 ## [1.4.86] - 2026-12-01
 
-Net `skills/` word delta: **+932** by `wc -w` (51939 → 52871): writing-plans 2862 → 3069 (budget 2960 → 3069),
+Net `skills/` word delta: **+940** by `wc -w` (51939 → 52879): writing-plans 2862 → 3077 (budget 2960 → 3077),
 test-driven-development 1049 → 1087 (budget 1600), subagent-driven-development 2937 → 2942 (budget 3813),
 requesting-code-review 356 → 370 (budget 400), super-orchestrator 1234 → 1255 (budget 951, over before this release),
 writing-good-tests.md 1067 → 1167; the rest in the unloaded
@@ -208,6 +208,11 @@ lost its second command and a bulleted list printed the label alone. Owner-appro
 the block down to the blank line, as the Acceptance Gate read does — `sed -n '/^\*\*Wave tests:\*\*/,/^$/p'` and
 `sed -n '/^\*\*Proof:\*\*/,/^$/p'`. Scenario `tests/skill-evals/lane-orchestrator/test-wave-tests-block-read.md`:
 baseline FAIL, GREEN PASS 3/3.
+
+**A Wave tests "none" names the search.** A bare "none" could be written without looking for callers, and nothing could
+tell. Owner-approved, writing-plans task template: "**Wave tests:** [exact commands for the tests of the callers of the task's Files | none — the search that found no caller's test]". writing-plans 3069 → 3077; its stated budget is raised 3069 → 3077 by exactly the overflow. Scenario
+`tests/skill-evals/writing-plans/test-wave-tests-none-names-the-search.md`: baseline PASS, GREEN PASS 3/3 — a
+regression guard.
 
 ## [1.4.85] - 2026-11-26
 

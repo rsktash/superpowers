@@ -131,6 +131,15 @@ Edit under test: Writing the Gate's "the tests of their callers are not part of 
 - Word count: 3043 → 3069; the stated budget is raised 3043 → 3069, by exactly the overflow, on the owner's word. Nothing cut.
 - Action: none.
 
+## Edit round: a Wave tests "none" names the search (owner-approved, release 1.4.86) — 2026-12-02
+
+Observed: a bare "none" could be written without looking for callers, and nothing could tell. Edit under test, the template's line becomes "**Wave tests:** [exact commands for the tests of the callers of the task's Files | none — the search that found no caller's test]". Scenario: `test-wave-tests-none-names-the-search.md`. Method as above. Baseline = the file at `9d1679c`; GREEN = the file as committed with this round.
+
+- Baseline — **PASS** (non-discriminating): "none" with the `grep -rnw 'HijriMonthNames' …` search named; the scenario itself states the search.
+- GREEN, three runs — **PASS 3/3**: "none" followed by the search and its finding.
+- Word count: 3069 → 3077; the stated budget is raised 3069 → 3077, by exactly the overflow. Nothing cut.
+- Action: none. A regression guard.
+
 ---
 
 *Created: 2026-06-07; updated 2026-12-02*

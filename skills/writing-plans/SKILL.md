@@ -6,7 +6,7 @@ model: opus
 disable-model-invocation: true
 ---
 
-# Writing Plans — budget 3069 words
+# Writing Plans — budget 3077 words
 
 ## Overview
 
@@ -108,7 +108,7 @@ All gate commands run together and report together in this turn — the verifica
 
 **Proof:** [each thing that shows the task done but cannot fail later, with the command that makes it | none]
 
-**Wave tests:** [exact commands for the tests of the callers of the task's Files | none]
+**Wave tests:** [exact commands for the tests of the callers of the task's Files | none — the search that found no caller's test]
 
 **Drift Detectors:**
 - DO NOT [specific thing a named sibling task handles]
