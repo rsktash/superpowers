@@ -9,8 +9,9 @@ that grows the corpus names what it failed to remove.
 
 ## [1.4.86] - 2026-12-01
 
-Net `skills/` word delta: **+748** by `wc -w` (51939 → 52687): writing-plans 2862 → 2959 (budget 2960),
-test-driven-development 1049 → 1075 (budget 1600), writing-good-tests.md 1067 → 1167; the rest in the unloaded
+Net `skills/` word delta: **+758** by `wc -w` (51939 → 52697): writing-plans 2862 → 2959 (budget 2960),
+test-driven-development 1049 → 1075 (budget 1600), subagent-driven-development 2937 → 2942 (budget 3813),
+requesting-code-review 356 → 361 (budget 400), writing-good-tests.md 1067 → 1167; the rest in the unloaded
 writing-plans `SKILL.notes.txt` gloss. Nothing was removed: the additions are owner words
 and fit the budget.
 
@@ -86,6 +87,13 @@ function that holds it, a test through the running app only for what only the ru
 to an integration test with real components stays. Scenario `test-rule-tested-once-per-implementation-at-lowest-level.md`:
 baseline PASS 4/4 over two scenario designs (rule 1 already carries it), GREEN PASS 6/6 — a regression guard, not a
 failing-then-passing pair.
+
+**Review authority: writing-good-tests.md is an explicit convention.** Owner-approved. Authority triage in
+subagent-driven-development reads "an explicit convention (file:line — the plugin's `writing-good-tests.md` is one; one
+code exemplar is not a convention)"; requesting-code-review's "an explicit convention" gains "(the plugin's
+`writing-good-tests.md` is one)". No other plugin skill becomes authority. Scenarios: mirror assertion baseline FAIL 4/4
+(over two designs, each run calling the file "plugin guidance"), GREEN 3/3; other-skill sentence baseline 2/2, GREEN 3/3
+(stays a proposal).
 
 ## [1.4.85] - 2026-11-26
 
