@@ -9,9 +9,10 @@ that grows the corpus names what it failed to remove.
 
 ## [1.4.86] - 2026-12-01
 
-Net `skills/` word delta: **+758** by `wc -w` (51939 → 52697): writing-plans 2862 → 2959 (budget 2960),
+Net `skills/` word delta: **+779** by `wc -w` (51939 → 52718): writing-plans 2862 → 2959 (budget 2960),
 test-driven-development 1049 → 1075 (budget 1600), subagent-driven-development 2937 → 2942 (budget 3813),
-requesting-code-review 356 → 361 (budget 400), writing-good-tests.md 1067 → 1167; the rest in the unloaded
+requesting-code-review 356 → 361 (budget 400), super-orchestrator 1234 → 1255 (budget 951, over before this release),
+writing-good-tests.md 1067 → 1167; the rest in the unloaded
 writing-plans `SKILL.notes.txt` gloss. Nothing was removed: the additions are owner words
 and fit the budget.
 
@@ -102,6 +103,11 @@ to be reviewed. Owner-approved, one decision in two places:
 - lane-orchestrator charter, Stop conditions: "A lane does not hand off while a closed task of its queue has had no wave
   review; the review runs first." Scenario `tests/skill-evals/lane-orchestrator/test-handoff-waits-for-wave-review.md`:
   baseline PASS (the Waves section already held it in this harness), GREEN PASS 3/3 — a regression guard.
+
+- super-orchestrator, The orchestrator, before the worktree sweep: "A lane merges into the integration branch only when
+  every task it closed has a passed wave review on record." Scenario
+  `tests/skill-evals/super-orchestrator/test-merge-waits-for-wave-review.md`: baseline FAIL (merged on the owner's go),
+  GREEN PASS 3/3. super-orchestrator 1234 → 1255 words against its stated 951; the overage predates this release.
 
 ## [1.4.85] - 2026-11-26
 
