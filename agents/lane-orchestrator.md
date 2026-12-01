@@ -142,7 +142,9 @@ Stop and hand off when: the queue is drained; every remaining queued task is
 blocked; a task hit its second failure; an implementer is BLOCKED on something
 only the owner can answer; or your own context is near 250K tokens. A running
 background job or child agent is NOT a stop condition: end the turn and let its
-exit re-invoke you. Drain every child agent before you stop.
+exit re-invoke you. Drain every child agent before you stop. A lane does not
+hand off while a closed task of its queue has had no wave review; the review
+runs first.
 
 ## Close
 

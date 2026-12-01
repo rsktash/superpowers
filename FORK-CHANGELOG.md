@@ -95,6 +95,14 @@ code exemplar is not a convention)"; requesting-code-review's "an explicit conve
 (over two designs, each run calling the file "plugin guidance"), GREEN 3/3; other-skill sentence baseline 2/2, GREEN 3/3
 (stays a proposal).
 
+**A lane hands off and merges only after its waves are reviewed.** On 2026-12-01 a lane closed two tasks under a skip
+label and handed off with no review of them; nothing in Stop conditions, Close or the merge step required the last wave
+to be reviewed. Owner-approved, one decision in two places:
+
+- lane-orchestrator charter, Stop conditions: "A lane does not hand off while a closed task of its queue has had no wave
+  review; the review runs first." Scenario `tests/skill-evals/lane-orchestrator/test-handoff-waits-for-wave-review.md`:
+  baseline PASS (the Waves section already held it in this harness), GREEN PASS 3/3 — a regression guard.
+
 ## [1.4.85] - 2026-11-26
 
 Net `skills/` word delta: **−290** by `wc -w` (52187 → 51897): loaded skill text −156 (writing-plans 2936 → 2862,

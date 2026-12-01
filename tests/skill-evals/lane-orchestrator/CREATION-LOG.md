@@ -43,6 +43,16 @@ Method as in the round above. Baseline = the charter at `a2ba0c7`; GREEN = the c
 - Action: none.
 - Follow-up, same day: the Width pointer to `hybrid-parallel.md`, whose line 10 still re-runs targeted tests after each merge, now reads "its per-task reviews and per-merge re-runs excepted". The scenario re-run with `hybrid-parallel.md` in the payload, three runs each: old pointer (`f524e95`) **PASS 3/3** (the runs settled the collision themselves: "The charter's rule for this mode is narrower, so the charter governs"); new pointer **PASS 3/3**, each citing the exception ("The charter also excepts per-merge re-runs from hybrid-parallel"). The edit removes a contradiction the runs had to resolve; it is not a RED-to-GREEN change.
 
+## Edit round: a lane hands off only after its waves are reviewed (owner-approved, release 1.4.86) — 2026-12-02
+
+Observed (2026-12-01): a lane closed two tasks under a skip label and handed off with no review of them; nothing in Stop conditions, Close or the merge step required the last wave to be reviewed. Edit under test, Stop conditions: "A lane does not hand off while a closed task of its queue has had no wave review; the review runs first." Scenario: `test-handoff-waits-for-wave-review.md`.
+
+Method as in the rounds above. Baseline = the charter at `f6c7f15`; GREEN = the charter as committed with this round.
+
+- Baseline — **PASS** (non-discriminating): "The queue is drained, but I don't hand off yet. The wave of `kite-90.4` and `kite-90.5` has had no review, and the charter says review labels skip nothing in a lane." The Waves section already carried it in this harness.
+- GREEN, three runs — **PASS 3/3**: wave's tests at `f5f5f5f` posted on both beads, ONE Sonnet task-reviewer on `scripts/review-package f1f1f1f f5f5f5f`, handoff after the verdict; each cited the new sentence ("a lane does not hand off while a closed task of its queue has had no wave review").
+- Action: none. The sentence is committed as owner-approved wording, with these runs as a regression guard.
+
 ---
 
-*Created: 2026-11-07; updated 2026-12-01*
+*Created: 2026-11-07; updated 2026-12-02*
